@@ -444,29 +444,5 @@
       "Color": "Pink",
       "Offer": "A"
     }
-  },
-  "52365153141032": {
-    "product_id": "10436201054504",
-    "options": {
-      "Denominations": "$25.00"
-    }
-  },
-  "52365153173800": {
-    "product_id": "10436201054504",
-    "options": {
-      "Denominations": "$50.00"
-    }
-  },
-  "52365153206568": {
-    "product_id": "10436201054504",
-    "options": {
-      "Denominations": "$100.00"
-    }
-  },
-  "52365153239336": {
-    "product_id": "10436201054504",
-    "options": {
-      "Denominations": "$150.00"
-    }
   }
 }
