@@ -96,6 +96,26 @@
       "product_id": "10180583522600",
       "filename": "steam-cleaner-au-clean-20261128.jpg",
       "remove_additional_images": true
+    },
+    "48877026640168": {
+      "product_id": "9346606301480",
+      "filename": "google-merchant-cordless-canva-p19-20261207.png",
+      "remove_additional_images": false
+    },
+    "48877058720040": {
+      "product_id": "9346610856232",
+      "filename": "google-merchant-portable-46-canva-p15-20261207.png",
+      "remove_additional_images": false
+    },
+    "49990623953192": {
+      "product_id": "9611529552168",
+      "filename": "google-merchant-blower-canva-p19-20261207.png",
+      "remove_additional_images": false
+    },
+    "48877316243752": {
+      "product_id": "9346630746408",
+      "filename": "google-merchant-socket-ratchet-canva-p28-20261207.png",
+      "remove_additional_images": false
     }
   }
 }
