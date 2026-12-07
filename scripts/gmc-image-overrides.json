@@ -89,7 +89,7 @@
     },
     "49937880252712": {
       "product_id": "9482682532136",
-      "filename": "diyers-essentials-bundle-49937880252712.png",
+      "filename": "google-merchant-diyers-essentials-canva-p22-20261207.png",
       "remove_additional_images": true
     },
     "68258444476712": {
@@ -115,6 +115,11 @@
     "48877316243752": {
       "product_id": "9346630746408",
       "filename": "google-merchant-socket-ratchet-canva-p28-20261207.png",
+      "remove_additional_images": false
+    },
+    "48877316210984": {
+      "product_id": "9346630746408",
+      "filename": "google-merchant-socket-single-canva-p2-20261207.png",
       "remove_additional_images": false
     }
   }
