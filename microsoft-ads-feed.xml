@@ -387,7 +387,7 @@
     <g:custom_label_2>bestseller</g:custom_label_2>
     <g:custom_label_4>Cat-All-Tools,Cat-Rangefinders,Cat-Tape-Measures</g:custom_label_4>
     <g:shipping_weight>370 g</g:shipping_weight>
-    <g:inventory>422</g:inventory>
+    <g:inventory>413</g:inventory>
   </item>
   <item>
     <g:id>48877287080232</g:id>
@@ -474,7 +474,7 @@
     <g:custom_label_2>bestseller</g:custom_label_2>
     <g:custom_label_4>Cat-All-Tools,Cat-Rangefinders,Cat-Tape-Measures</g:custom_label_4>
     <g:shipping_weight>0.37 kg</g:shipping_weight>
-    <g:inventory>1034</g:inventory>
+    <g:inventory>1032</g:inventory>
   </item>
   <item>
     <g:id>50796295586088</g:id>
@@ -503,7 +503,7 @@
     <g:custom_label_2>bestseller</g:custom_label_2>
     <g:custom_label_4>Cat-All-Tools,Cat-Rangefinders,Cat-Tape-Measures</g:custom_label_4>
     <g:shipping_weight>370 g</g:shipping_weight>
-    <g:inventory>485</g:inventory>
+    <g:inventory>483</g:inventory>
   </item>
   <item>
     <g:id>48877316210984</g:id>
@@ -1739,7 +1739,7 @@
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Flashlight</g:custom_label_4>
     <g:shipping_weight>50 g</g:shipping_weight>
-    <g:inventory>9181</g:inventory>
+    <g:inventory>9180</g:inventory>
   </item>
   <item>
     <g:id>50147771220264</g:id>
@@ -2438,7 +2438,7 @@
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Wrenches</g:custom_label_4>
     <g:shipping_weight>0.4 kg</g:shipping_weight>
-    <g:inventory>9697</g:inventory>
+    <g:inventory>9696</g:inventory>
   </item>
   <item>
     <g:id>50641515905320</g:id>
@@ -2596,7 +2596,7 @@
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Vacuum</g:custom_label_4>
     <g:shipping_weight>0.454 kg</g:shipping_weight>
-    <g:inventory>9946</g:inventory>
+    <g:inventory>9945</g:inventory>
   </item>
   <item>
     <g:id>51411044172072</g:id>
@@ -3550,7 +3550,7 @@
     <g:custom_label_0>Steam Cleaner</g:custom_label_0>
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Other-Tools</g:custom_label_4>
-    <g:inventory>9245</g:inventory>
+    <g:inventory>9243</g:inventory>
   </item>
   <item>
     <g:id>51567395799336</g:id>
@@ -3803,7 +3803,7 @@
     <g:custom_label_0>Cutters</g:custom_label_0>
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Other-Tools</g:custom_label_4>
-    <g:inventory>7854</g:inventory>
+    <g:inventory>7850</g:inventory>
   </item>
   <item>
     <g:id>52197493801256</g:id>
