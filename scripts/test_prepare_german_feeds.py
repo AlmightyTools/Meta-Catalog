@@ -2,6 +2,7 @@
 import unittest
 import xml.etree.ElementTree as ET
 from prepare_german_feeds import build_country, german_link, quote_fields, meta_country_language, G
+from refresh_german_feeds import canonical_google_fields
 
 
 class PreparationTests(unittest.TestCase):
@@ -32,6 +33,25 @@ class PreparationTests(unittest.TestCase):
         self.assertEqual(item.findtext(G+'image_link'),'https://almighty.tools/original-blue.jpg')
         self.assertEqual(len(review),1)
         self.assertEqual(excluded,[])
+
+    def test_google_regional_commercial_fields_follow_canonical_snapshot(self):
+        raw,pages,quotes=self.fixture()
+        raw=raw.replace(b'country=DE',b'country=DE&amp;currency=EUR')
+        candidate,_,_=build_country(raw,'DE',pages,quotes)
+        final=canonical_google_fields(raw,candidate,'DE')
+        item=ET.fromstring(final).find('./channel/item')
+        self.assertEqual(item.findtext(G+'price'),'999.00 EUR')
+        self.assertEqual(item.findtext(G+'sale_price'),'998.00 EUR')
+        self.assertEqual(item.findtext(G+'availability'),'in stock')
+        self.assertEqual(item.findtext('title'),'Werkzeug')
+        self.assertEqual(item.findtext(G+'color'),'Blau')
+        self.assertEqual(item.findtext(G+'image_link'),'https://almighty.tools/original-blue.jpg')
+        with self.assertRaisesRegex(ValueError,'market identity'):
+            canonical_google_fields(raw,candidate,'AT')
+        with self.assertRaisesRegex(ValueError,'offer sets'):
+            canonical_google_fields(raw,candidate.replace(b'Shopify_42_7',b'Shopify_42_8'),'DE')
+        with self.assertRaisesRegex(ValueError,'price'):
+            canonical_google_fields(raw.replace(b'999.00 EUR',b'999.00 USD'),candidate,'DE')
 
     def test_combined_meta_urls_keep_country_variant_without_overriding_stock(self):
         raw,pages,quotes=self.fixture()

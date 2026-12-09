@@ -1,5 +1,7 @@
 """Refresh authorized German outputs from public production pages and exact quotes."""
-import concurrent.futures,datetime,json,subprocess,tempfile,shutil,time
+import concurrent.futures,datetime,json,subprocess,tempfile,shutil,time,copy,re
+from decimal import Decimal
+from urllib.parse import parse_qs
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit,unquote,quote
@@ -25,6 +27,54 @@ def fetch(path):
   if p.returncode not in {7,28,35,56} or attempt==2:raise RuntimeError('Public source unavailable: '+path+' curl='+str(p.returncode))
   time.sleep(attempt+1)
 
+COMMERCIAL_FIELDS = ('price', 'sale_price', 'availability', 'multipack')
+
+def canonical_google_fields(canonical, localized, country):
+    """Mirror the already validated regional XML without changing localization."""
+    def index(tree, exclude_steam=False):
+        entries = {}
+        for item in tree.findall('./channel/item'):
+            if exclude_steam and item.findtext(G+'item_group_id') == '10180583522600':
+                continue
+            ident = item.findtext(G+'id')
+            if not ident or ident in entries:
+                raise ValueError('Missing or duplicate canonical offer identity')
+            entries[ident] = item
+        return entries
+    source = index(ET.fromstring(canonical), exclude_steam=True)
+    destination = ET.fromstring(localized)
+    targets = index(destination)
+    if source.keys() != targets.keys():
+        raise ValueError('German and canonical offer sets differ; publication withheld')
+    for ident, old in targets.items():
+        src = source[ident]
+        for item, prefix in ((src, '/products/'), (old, '/de/products/')):
+            url = urlsplit(item.findtext('link') or '')
+            q = parse_qs(url.query)
+            if (url.scheme != 'https' or url.hostname != 'almighty.tools' or
+                not url.path.startswith(prefix) or q.get('variant') != [ident.rsplit('_', 1)[-1]] or
+                q.get('country') != [country] or q.get('currency') != ['EUR']):
+                raise ValueError('German canonical market identity mismatch')
+        if src.findtext(G+'gtin') != old.findtext(G+'gtin') or src.findtext(G+'item_group_id') != old.findtext(G+'item_group_id'):
+            raise ValueError('German canonical product identity mismatch')
+        price = src.findtext(G+'price') or ''
+        sale = src.findtext(G+'sale_price')
+        if not re.fullmatch(r'[0-9]+(?:\.[0-9]+)? EUR', price) or Decimal(price.split()[0]) <= 0:
+            raise ValueError('Invalid canonical regional price')
+        if sale and (not re.fullmatch(r'[0-9]+(?:\.[0-9]+)? EUR', sale) or not 0 < Decimal(sale.split()[0]) < Decimal(price.split()[0])):
+            raise ValueError('Invalid canonical regional sale price')
+        if src.findtext(G+'availability') not in {'in stock','out of stock','preorder','backorder'}:
+            raise ValueError('Invalid canonical regional availability')
+        for name in COMMERCIAL_FIELDS:
+            src_fields = src.findall(G+name)
+            if len(src_fields) > 1:
+                raise ValueError('Duplicate canonical commercial attribute')
+            for node in old.findall(G+name):
+                old.remove(node)
+            if src_fields:
+                old.append(copy.deepcopy(src_fields[0]))
+    return ET.tostring(destination, encoding='utf-8', xml_declaration=True)
+
 def refresh():
  with tempfile.TemporaryDirectory(prefix='almighty-german-') as temp:
   e=Path(temp)/'evidence';o=Path(temp)/'output';e.mkdir()
@@ -45,7 +95,9 @@ def refresh():
    (e/name).write_text(json.dumps(data,ensure_ascii=False))
   result=prepare(e,o)
   for c in MARKETS:
-   name='almighty-tools-gmc-'+c.lower()+'-de.xml';shutil.copyfile(o/name,ROOT/name)
+   name='almighty-tools-gmc-'+c.lower()+'-de.xml'
+   canonical=(ROOT/('almighty-tools-gmc-'+c.lower()+'.xml')).read_bytes()
+   (ROOT/name).write_bytes(canonical_google_fields(canonical,(o/name).read_bytes(),c))
   shutil.copyfile(o/'meta-language-de-candidate.csv',ROOT/'meta-language-de.csv')
   shutil.copyfile(o/'meta-language-country-de-candidate.csv',ROOT/'meta-language-country-de.csv')
   shutil.copyfile(o/'almighty-tools-chatgpt-german-candidate.csv',ROOT/'almighty-tools-chatgpt.csv')
