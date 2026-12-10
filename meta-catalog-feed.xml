@@ -459,7 +459,7 @@ Key features
     <g:custom_label_2>bestseller</g:custom_label_2>
     <g:custom_label_4>Cat-All-Tools,Cat-Rangefinders,Cat-Tape-Measures</g:custom_label_4>
     <g:shipping_weight>370 g</g:shipping_weight>
-    <g:inventory>150</g:inventory>
+    <g:inventory>1</g:inventory>
   </item>
   <item>
     <g:id>48877287080232</g:id>
@@ -564,7 +564,7 @@ Key features
     <g:custom_label_2>bestseller</g:custom_label_2>
     <g:custom_label_4>Cat-All-Tools,Cat-Rangefinders,Cat-Tape-Measures</g:custom_label_4>
     <g:shipping_weight>0.37 kg</g:shipping_weight>
-    <g:inventory>996</g:inventory>
+    <g:inventory>970</g:inventory>
   </item>
   <item>
     <g:id>50796295586088</g:id>
@@ -599,7 +599,7 @@ Key features
     <g:custom_label_2>bestseller</g:custom_label_2>
     <g:custom_label_4>Cat-All-Tools,Cat-Rangefinders,Cat-Tape-Measures</g:custom_label_4>
     <g:shipping_weight>370 g</g:shipping_weight>
-    <g:inventory>475</g:inventory>
+    <g:inventory>467</g:inventory>
   </item>
   <item>
     <g:id>48877316210984</g:id>
@@ -805,7 +805,7 @@ Key features
     <g:custom_label_2>bestseller</g:custom_label_2>
     <g:custom_label_4>Cat-All-Tools,Cat-Tool-Box</g:custom_label_4>
     <g:shipping_weight>0.9 lb</g:shipping_weight>
-    <g:inventory>830</g:inventory>
+    <g:inventory>826</g:inventory>
   </item>
   <item>
     <g:id>48898607251752</g:id>
@@ -963,7 +963,7 @@ Key features
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Vacuum</g:custom_label_4>
     <g:shipping_weight>1.36 lb</g:shipping_weight>
-    <g:inventory>22</g:inventory>
+    <g:inventory>2</g:inventory>
   </item>
   <item>
     <g:id>49937880252712</g:id>
@@ -995,7 +995,7 @@ Key features
     <g:custom_label_3>bundle</g:custom_label_3>
     <g:custom_label_4>Cat-All-Tools,Cat-Bundles</g:custom_label_4>
     <g:shipping_weight>1.6 kg</g:shipping_weight>
-    <g:inventory>22</g:inventory>
+    <g:inventory>2</g:inventory>
   </item>
   <item>
     <g:id>49865190965544</g:id>
@@ -1346,7 +1346,7 @@ Key features
     <g:custom_label_3>bundle</g:custom_label_3>
     <g:custom_label_4>Cat-All-Tools,Cat-Bundles</g:custom_label_4>
     <g:shipping_weight>2.1 kg</g:shipping_weight>
-    <g:inventory>22</g:inventory>
+    <g:inventory>2</g:inventory>
   </item>
   <item>
     <g:id>49964524994856</g:id>
@@ -1614,7 +1614,7 @@ Key features
     <g:custom_label_2>bestseller</g:custom_label_2>
     <g:custom_label_4>Cat-All-Tools,Cat-Rangefinders,Cat-Tape-Measures</g:custom_label_4>
     <g:shipping_weight>0.5 kg</g:shipping_weight>
-    <g:inventory>9856</g:inventory>
+    <g:inventory>9854</g:inventory>
   </item>
   <item>
     <g:id>50058124722472</g:id>
@@ -2045,7 +2045,7 @@ Key features
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Flashlight</g:custom_label_4>
     <g:shipping_weight>50 g</g:shipping_weight>
-    <g:inventory>9155</g:inventory>
+    <g:inventory>9142</g:inventory>
   </item>
   <item>
     <g:id>50147771220264</g:id>
@@ -2078,7 +2078,7 @@ Key features
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Power-Bank</g:custom_label_4>
     <g:shipping_weight>0.25 kg</g:shipping_weight>
-    <g:inventory>1521</g:inventory>
+    <g:inventory>1518</g:inventory>
   </item>
   <item>
     <g:id>50147771253032</g:id>
@@ -2111,7 +2111,7 @@ Key features
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Power-Bank</g:custom_label_4>
     <g:shipping_weight>0.25 kg</g:shipping_weight>
-    <g:inventory>318</g:inventory>
+    <g:inventory>309</g:inventory>
   </item>
   <item>
     <g:id>50143662866728</g:id>
@@ -2995,7 +2995,7 @@ Key features
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Rangefinders,Cat-Tape-Measures</g:custom_label_4>
     <g:shipping_weight>0.45 g</g:shipping_weight>
-    <g:inventory>387</g:inventory>
+    <g:inventory>379</g:inventory>
   </item>
   <item>
     <g:id>50487335551272</g:id>
@@ -3025,7 +3025,7 @@ Key features
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Rangefinders,Cat-Tape-Measures</g:custom_label_4>
     <g:shipping_weight>0.2 kg</g:shipping_weight>
-    <g:inventory>9362</g:inventory>
+    <g:inventory>9361</g:inventory>
   </item>
   <item>
     <g:id>50503554728232</g:id>
@@ -3098,7 +3098,7 @@ Key features
     <g:custom_label_2>bestseller</g:custom_label_2>
     <g:custom_label_4>Cat-All-Tools,Cat-Screwdrivers</g:custom_label_4>
     <g:shipping_weight>0.7 g</g:shipping_weight>
-    <g:inventory>290</g:inventory>
+    <g:inventory>285</g:inventory>
   </item>
   <item>
     <g:id>51411044204840</g:id>
@@ -3139,7 +3139,7 @@ Key features
     <g:custom_label_2>bestseller</g:custom_label_2>
     <g:custom_label_4>Cat-All-Tools,Cat-Screwdrivers</g:custom_label_4>
     <g:shipping_weight>1 kg</g:shipping_weight>
-    <g:inventory>356</g:inventory>
+    <g:inventory>354</g:inventory>
   </item>
   <item>
     <g:id>50585409945896</g:id>
@@ -3492,7 +3492,7 @@ Key features
     <g:custom_label_2>bestseller</g:custom_label_2>
     <g:custom_label_4>Cat-All-Tools,Cat-Rangefinders,Cat-Tape-Measures</g:custom_label_4>
     <g:shipping_weight>0.37 kg</g:shipping_weight>
-    <g:inventory>1471</g:inventory>
+    <g:inventory>1440</g:inventory>
   </item>
   <item>
     <g:id>50626779382056</g:id>
@@ -3524,7 +3524,7 @@ Key features
     <g:custom_label_2>bestseller</g:custom_label_2>
     <g:custom_label_4>Cat-All-Tools,Cat-Rangefinders,Cat-Tape-Measures</g:custom_label_4>
     <g:shipping_weight>360 g</g:shipping_weight>
-    <g:inventory>738</g:inventory>
+    <g:inventory>729</g:inventory>
   </item>
   <item>
     <g:id>50742764765480</g:id>
@@ -4393,7 +4393,7 @@ Key features
     <g:custom_label_0>Camping Light</g:custom_label_0>
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Other-Tools</g:custom_label_4>
-    <g:inventory>9984</g:inventory>
+    <g:inventory>9983</g:inventory>
   </item>
   <item>
     <g:id>51742047371560</g:id>
@@ -4505,7 +4505,7 @@ Key features
     <g:custom_label_0>Cutters</g:custom_label_0>
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Other-Tools</g:custom_label_4>
-    <g:inventory>7797</g:inventory>
+    <g:inventory>7795</g:inventory>
   </item>
   <item>
     <g:id>52197493801256</g:id>
@@ -4542,7 +4542,7 @@ Key features
     <g:custom_label_0>Cutters</g:custom_label_0>
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Other-Tools</g:custom_label_4>
-    <g:inventory>9428</g:inventory>
+    <g:inventory>9427</g:inventory>
   </item>
 </channel>
 </rss>
