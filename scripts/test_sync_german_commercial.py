@@ -1,0 +1,52 @@
+import tempfile
+import unittest
+from pathlib import Path
+import xml.etree.ElementTree as ET
+from sync_german_commercial import sync, MARKETS, G, COMMERCIAL_FIELDS
+
+
+def feed(country, de=False, price='29.95', sale='24.95', availability='in stock', variant='123', image='source.png'):
+    prefix = '/de/products/' if de else '/products/'
+    text = f"""<rss xmlns:g='http://base.google.com/ns/1.0'><channel><item><g:id>Shopify_456_{variant}</g:id><g:item_group_id>456</g:item_group_id><g:gtin>1234567890123</g:gtin><title>{'Deutsch' if de else 'English'}</title><link>https://almighty.tools{prefix}test?country={country}&amp;currency=EUR&amp;variant={variant}</link><g:price>{price} EUR</g:price><g:sale_price>{sale} EUR</g:sale_price><g:availability>{availability}</g:availability><g:multipack>2</g:multipack><g:image_link>{image}</g:image_link></item></channel></rss>"""
+    return text.encode()
+
+
+class SyncTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        for c in MARKETS:
+            (self.root / f'almighty-tools-gmc-{c.lower()}.xml').write_bytes(feed(c))
+            (self.root / f'almighty-tools-gmc-{c.lower()}-de.xml').write_bytes(feed(c, True, price='39.95', sale='34.95', availability='out of stock', image='approved.png'))
+
+    def localized(self, country):
+        return self.root / f'almighty-tools-gmc-{country.lower()}-de.xml'
+
+    def test_mirror_only_commercial_fields_and_noop(self):
+        def other(blob):
+            n = ET.fromstring(blob).find('./channel/item')
+            return {x.tag: x.text for x in n if x.tag not in {G + f for f in COMMERCIAL_FIELDS}}
+        before = {c: other(self.localized(c).read_bytes()) for c in MARKETS}
+        self.assertEqual(sync(self.root), 3)
+        for c in MARKETS:
+            blob = self.localized(c).read_bytes()
+            self.assertEqual(other(blob), before[c])
+            n = ET.fromstring(blob).find('./channel/item')
+            self.assertEqual(n.findtext(G+'price'), '29.95 EUR')
+            self.assertEqual(n.findtext(G+'sale_price'), '24.95 EUR')
+            self.assertEqual(n.findtext(G+'availability'), 'in stock')
+        saved = {c: self.localized(c).read_bytes() for c in MARKETS}
+        self.assertEqual(sync(self.root), 0)
+        self.assertEqual(saved, {c: self.localized(c).read_bytes() for c in MARKETS})
+
+    def test_mismatch_rejects_entire_batch(self):
+        (self.root / 'almighty-tools-gmc-ch.xml').write_bytes(feed('CH', variant='999'))
+        before = {c: self.localized(c).read_bytes() for c in MARKETS}
+        with self.assertRaises(ValueError):
+            sync(self.root)
+        self.assertEqual(before, {c: self.localized(c).read_bytes() for c in MARKETS})
+
+
+if __name__ == '__main__':
+    unittest.main()
