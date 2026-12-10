@@ -474,7 +474,7 @@
     <g:custom_label_2>bestseller</g:custom_label_2>
     <g:custom_label_4>Cat-All-Tools,Cat-Rangefinders,Cat-Tape-Measures</g:custom_label_4>
     <g:shipping_weight>0.37 kg</g:shipping_weight>
-    <g:inventory>1006</g:inventory>
+    <g:inventory>1005</g:inventory>
   </item>
   <item>
     <g:id>50796295586088</g:id>
@@ -813,7 +813,7 @@
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Vacuum</g:custom_label_4>
     <g:shipping_weight>1.36 lb</g:shipping_weight>
-    <g:inventory>31</g:inventory>
+    <g:inventory>30</g:inventory>
   </item>
   <item>
     <g:id>49937880252712</g:id>
@@ -845,7 +845,7 @@
     <g:custom_label_3>bundle</g:custom_label_3>
     <g:custom_label_4>Cat-All-Tools,Cat-Bundles</g:custom_label_4>
     <g:shipping_weight>1.6 kg</g:shipping_weight>
-    <g:inventory>31</g:inventory>
+    <g:inventory>30</g:inventory>
   </item>
   <item>
     <g:id>49865190965544</g:id>
@@ -1148,7 +1148,7 @@
     <g:custom_label_3>bundle</g:custom_label_3>
     <g:custom_label_4>Cat-All-Tools,Cat-Bundles</g:custom_label_4>
     <g:shipping_weight>2.1 kg</g:shipping_weight>
-    <g:inventory>31</g:inventory>
+    <g:inventory>30</g:inventory>
   </item>
   <item>
     <g:id>49964524994856</g:id>
@@ -1739,7 +1739,7 @@
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Flashlight</g:custom_label_4>
     <g:shipping_weight>50 g</g:shipping_weight>
-    <g:inventory>9166</g:inventory>
+    <g:inventory>9165</g:inventory>
   </item>
   <item>
     <g:id>50147771220264</g:id>
@@ -2952,7 +2952,7 @@
     <g:custom_label_2>bestseller</g:custom_label_2>
     <g:custom_label_4>Cat-All-Tools,Cat-Rangefinders,Cat-Tape-Measures</g:custom_label_4>
     <g:shipping_weight>0.37 kg</g:shipping_weight>
-    <g:inventory>1454</g:inventory>
+    <g:inventory>1452</g:inventory>
   </item>
   <item>
     <g:id>50626779382056</g:id>
@@ -2978,7 +2978,7 @@
     <g:custom_label_2>bestseller</g:custom_label_2>
     <g:custom_label_4>Cat-All-Tools,Cat-Rangefinders,Cat-Tape-Measures</g:custom_label_4>
     <g:shipping_weight>360 g</g:shipping_weight>
-    <g:inventory>735</g:inventory>
+    <g:inventory>734</g:inventory>
   </item>
   <item>
     <g:id>50742764765480</g:id>
