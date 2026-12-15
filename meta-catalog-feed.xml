@@ -1614,7 +1614,7 @@ Key features
     <g:custom_label_2>bestseller</g:custom_label_2>
     <g:custom_label_4>Cat-All-Tools,Cat-Rangefinders,Cat-Tape-Measures</g:custom_label_4>
     <g:shipping_weight>0.5 kg</g:shipping_weight>
-    <g:inventory>9830</g:inventory>
+    <g:inventory>9829</g:inventory>
   </item>
   <item>
     <g:id>50058124722472</g:id>
@@ -2045,7 +2045,7 @@ Key features
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Flashlight</g:custom_label_4>
     <g:shipping_weight>50 g</g:shipping_weight>
-    <g:inventory>9063</g:inventory>
+    <g:inventory>9061</g:inventory>
   </item>
   <item>
     <g:id>50147771220264</g:id>
@@ -2796,7 +2796,7 @@ Key features
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Other-Tools</g:custom_label_4>
     <g:shipping_weight>0.3 kg</g:shipping_weight>
-    <g:inventory>9608</g:inventory>
+    <g:inventory>9607</g:inventory>
   </item>
   <item>
     <g:id>50459601568040</g:id>
@@ -3388,7 +3388,7 @@ Key features
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Other-Tools</g:custom_label_4>
     <g:shipping_weight>0.25 g</g:shipping_weight>
-    <g:inventory>9958</g:inventory>
+    <g:inventory>9957</g:inventory>
   </item>
   <item>
     <g:id>50625292828968</g:id>
@@ -3977,7 +3977,7 @@ Key features
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Screwdrivers</g:custom_label_4>
     <g:shipping_weight>0.32 g</g:shipping_weight>
-    <g:inventory>9967</g:inventory>
+    <g:inventory>9966</g:inventory>
   </item>
   <item>
     <g:id>50865753882920</g:id>
@@ -4204,7 +4204,7 @@ Key features
     <g:custom_label_0>Steam Cleaner</g:custom_label_0>
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Other-Tools</g:custom_label_4>
-    <g:inventory>9151</g:inventory>
+    <g:inventory>9150</g:inventory>
   </item>
   <item>
     <g:id>51567395799336</g:id>
@@ -4393,7 +4393,7 @@ Key features
     <g:custom_label_0>Camping Light</g:custom_label_0>
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Other-Tools</g:custom_label_4>
-    <g:inventory>9973</g:inventory>
+    <g:inventory>9972</g:inventory>
   </item>
   <item>
     <g:id>51742047371560</g:id>
@@ -4505,7 +4505,7 @@ Key features
     <g:custom_label_0>Cutters</g:custom_label_0>
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Other-Tools</g:custom_label_4>
-    <g:inventory>7574</g:inventory>
+    <g:inventory>7569</g:inventory>
   </item>
   <item>
     <g:id>52197493801256</g:id>
@@ -4542,7 +4542,7 @@ Key features
     <g:custom_label_0>Cutters</g:custom_label_0>
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Other-Tools</g:custom_label_4>
-    <g:inventory>9386</g:inventory>
+    <g:inventory>9385</g:inventory>
   </item>
 </channel>
 </rss>
