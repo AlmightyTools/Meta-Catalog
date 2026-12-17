@@ -358,7 +358,7 @@
     <g:custom_label_2>bestseller</g:custom_label_2>
     <g:custom_label_4>Cat-All-Tools,Cat-Rangefinders,Cat-Tape-Measures</g:custom_label_4>
     <g:shipping_weight>370 g</g:shipping_weight>
-    <g:inventory>8768</g:inventory>
+    <g:inventory>8748</g:inventory>
   </item>
   <item>
     <g:id>48877287276840</g:id>
@@ -387,7 +387,7 @@
     <g:custom_label_2>bestseller</g:custom_label_2>
     <g:custom_label_4>Cat-All-Tools,Cat-Rangefinders,Cat-Tape-Measures</g:custom_label_4>
     <g:shipping_weight>370 g</g:shipping_weight>
-    <g:inventory>1849</g:inventory>
+    <g:inventory>1837</g:inventory>
   </item>
   <item>
     <g:id>48877287080232</g:id>
@@ -474,7 +474,7 @@
     <g:custom_label_2>bestseller</g:custom_label_2>
     <g:custom_label_4>Cat-All-Tools,Cat-Rangefinders,Cat-Tape-Measures</g:custom_label_4>
     <g:shipping_weight>0.37 kg</g:shipping_weight>
-    <g:inventory>830</g:inventory>
+    <g:inventory>829</g:inventory>
   </item>
   <item>
     <g:id>50796295586088</g:id>
@@ -879,7 +879,7 @@
     <g:custom_label_2>bestseller</g:custom_label_2>
     <g:custom_label_4>Cat-All-Tools,Cat-Screwdrivers</g:custom_label_4>
     <g:shipping_weight>560 g</g:shipping_weight>
-    <g:inventory>9794</g:inventory>
+    <g:inventory>9793</g:inventory>
   </item>
   <item>
     <g:id>49865264365864</g:id>
@@ -912,7 +912,7 @@
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Other-Tools</g:custom_label_4>
     <g:shipping_weight>500 g</g:shipping_weight>
-    <g:inventory>9794</g:inventory>
+    <g:inventory>9793</g:inventory>
   </item>
   <item>
     <g:id>49919665045800</g:id>
@@ -1739,7 +1739,7 @@
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Flashlight</g:custom_label_4>
     <g:shipping_weight>50 g</g:shipping_weight>
-    <g:inventory>9029</g:inventory>
+    <g:inventory>9028</g:inventory>
   </item>
   <item>
     <g:id>50147771220264</g:id>
@@ -1888,7 +1888,7 @@
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Other-Tools</g:custom_label_4>
     <g:shipping_weight>0.1 g</g:shipping_weight>
-    <g:inventory>9267</g:inventory>
+    <g:inventory>9266</g:inventory>
   </item>
   <item>
     <g:id>50292856193320</g:id>
@@ -2370,7 +2370,7 @@
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Other-Tools</g:custom_label_4>
     <g:shipping_weight>0.3 kg</g:shipping_weight>
-    <g:inventory>9598</g:inventory>
+    <g:inventory>9597</g:inventory>
   </item>
   <item>
     <g:id>50459601568040</g:id>
@@ -2539,7 +2539,7 @@
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Rangefinders,Cat-Tape-Measures</g:custom_label_4>
     <g:shipping_weight>0.45 g</g:shipping_weight>
-    <g:inventory>323</g:inventory>
+    <g:inventory>322</g:inventory>
   </item>
   <item>
     <g:id>50487335551272</g:id>
@@ -2624,7 +2624,7 @@
     <g:custom_label_2>bestseller</g:custom_label_2>
     <g:custom_label_4>Cat-All-Tools,Cat-Screwdrivers</g:custom_label_4>
     <g:shipping_weight>0.7 g</g:shipping_weight>
-    <g:inventory>258</g:inventory>
+    <g:inventory>257</g:inventory>
   </item>
   <item>
     <g:id>51411044204840</g:id>
@@ -2659,7 +2659,7 @@
     <g:custom_label_2>bestseller</g:custom_label_2>
     <g:custom_label_4>Cat-All-Tools,Cat-Screwdrivers</g:custom_label_4>
     <g:shipping_weight>1 kg</g:shipping_weight>
-    <g:inventory>572</g:inventory>
+    <g:inventory>569</g:inventory>
   </item>
   <item>
     <g:id>50585409945896</g:id>
@@ -3550,7 +3550,7 @@
     <g:custom_label_0>Steam Cleaner</g:custom_label_0>
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Other-Tools</g:custom_label_4>
-    <g:inventory>9127</g:inventory>
+    <g:inventory>9126</g:inventory>
   </item>
   <item>
     <g:id>51567395799336</g:id>
