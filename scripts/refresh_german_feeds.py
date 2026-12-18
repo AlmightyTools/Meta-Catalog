@@ -75,6 +75,51 @@ def canonical_google_fields(canonical, localized, country):
                 old.append(copy.deepcopy(src_fields[0]))
     return ET.tostring(destination, encoding='utf-8', xml_declaration=True)
 
+def canonical_quotes(tree, country):
+    """Use the same validated regional source whose fields we publish below.
+
+    Live contextual quotes were discarded by canonical_google_fields anyway.
+    A separately unavailable storefront quote must not block a language refresh
+    or cause a guessed price/stock replacement of the approved regional feed.
+    """
+    quotes = {}
+    seen = set()
+    for item in tree.findall('./channel/item'):
+        ident = item.findtext(G+'id') or ''
+        match = re.fullmatch(r'(?:Shopify|shopify_US)_(\d+)_(\d+)', ident)
+        if not match or ident in seen:
+            raise ValueError('Invalid canonical identity')
+        seen.add(ident)
+        pid, vid = match.groups()
+        url = urlsplit(item.findtext('link') or '')
+        q = parse_qs(url.query)
+        if (item.findtext(G+'item_group_id') != pid or url.scheme != 'https'
+            or url.hostname != 'almighty.tools' or not re.fullmatch(r'/products/[^/]+', url.path)
+            or q.get('variant') != [vid] or q.get('country') != [country]
+            or q.get('currency') != ['EUR']):
+            raise ValueError('Canonical market identity mismatch')
+        price, sale = item.findtext(G+'price') or '', item.findtext(G+'sale_price')
+        if not re.fullmatch(r'[0-9]+(?:\.[0-9]+)? EUR', price) or Decimal(price.split()[0]) <= 0:
+            raise ValueError('Invalid canonical price')
+        if sale and (not re.fullmatch(r'[0-9]+(?:\.[0-9]+)? EUR', sale)
+                     or not 0 < Decimal(sale.split()[0]) < Decimal(price.split()[0])):
+            raise ValueError('Invalid canonical sale price')
+        availability = item.findtext(G+'availability')
+        if availability not in {'in stock', 'out of stock', 'preorder', 'backorder'}:
+            raise ValueError('Invalid canonical availability')
+        handle = unquote(url.path).split('/products/')[-1]
+        entry = quotes.setdefault(handle, {'source': 'canonical_regional_feed', 'validated': True, 'variants': {}})
+        if vid in entry['variants']:
+            raise ValueError('Duplicate contextual variant')
+        entry['variants'][vid] = {
+            'price': {'amount': (sale or price).split()[0], 'currencyCode': 'EUR'},
+            'compareAtPrice': {'amount': price.split()[0], 'currencyCode': 'EUR'} if sale else None,
+            'availableForSale': availability == 'in stock', 'sku': item.findtext(G+'mpn'),
+        }
+    if not seen:
+        raise ValueError('Empty canonical regional feed')
+    return quotes
+
 def refresh():
  with tempfile.TemporaryDirectory(prefix='almighty-german-') as temp:
   e=Path(temp)/'evidence';o=Path(temp)/'output';e.mkdir()
@@ -84,13 +129,7 @@ def refresh():
    q=Page();q.feed(fetch('/de'+quote(path,safe='/')).decode());assert q.lang=='de' and not q.noindex and len(q.products)==1,'German production index gate failed: '+path
    d=q.products[0];images=d.get('image',[]);return path,{'http':200,'lang':'de','robots':['index, follow'],'title':d['name'],'description':d['description'],'images':[images] if isinstance(images,str) else images}
   with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:pages=dict(pool.map(page,paths))
-  def market(key):
-   c,path=key;h=path.split('/products/')[-1];j=json.loads(fetch('/api/market/product?country='+c+'&handle='+quote(h,safe='')));assert j['country']==c and j.get('product'),'No exact product quote'
-   vs=j['product']['variants'];assert not vs.get('pageInfo',{}).get('hasNextPage')
-   return c,h,{'http':200,'variants':{v['id'].split('/')[-1]:{k:v.get(k) for k in ['price','compareAtPrice','availableForSale','sku']} for v in vs['nodes']}}
-  quotes={c:{} for c in MARKETS}
-  with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-   for c,h,d in pool.map(market,[(c,p) for c in MARKETS for p in paths]):quotes[c][h]=d
+  quotes={c:canonical_quotes(t,c) for c,t in sources.items()}
   for name,data in [('german-pages.json',pages),('market-quotes.json',quotes),('exact-localized-variant-images.json',{}),('collection-proof.json',{'checked_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()})]:
    (e/name).write_text(json.dumps(data,ensure_ascii=False))
   result=prepare(e,o)
@@ -101,5 +140,6 @@ def refresh():
   shutil.copyfile(o/'meta-language-de-candidate.csv',ROOT/'meta-language-de.csv')
   shutil.copyfile(o/'meta-language-country-de-candidate.csv',ROOT/'meta-language-country-de.csv')
   shutil.copyfile(o/'almighty-tools-chatgpt-german-candidate.csv',ROOT/'almighty-tools-chatgpt.csv')
-  print(json.dumps({'status':'GENERATED','offers':{c:d['offers'] for c,d in result['countries'].items()},'primary_images':'existing approved exact-variant photos retained','steam_in_german':False,'meta_stock_changed':False}))
+  print(json.dumps({'status':'GENERATED','offers':{c:d['offers'] for c,d in result['countries'].items()},'primary_images':'existing approved exact-variant photos retained','steam_in_german':False,'meta_stock_changed':False,'commercial_source':'canonical_regional_feed'}))
 if __name__=='__main__':refresh()
+

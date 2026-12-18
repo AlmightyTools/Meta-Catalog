@@ -78,6 +78,37 @@ class FeedSafety(unittest.TestCase):
                 with self.assertRaises(urllib.error.HTTPError): main()
             self.assertEqual({path: (root / path).read_bytes() for path in files}, files)
 
+    def test_new_variant_is_resolved_before_cached_products_use_request_budget(self):
+        raw = b'<rss xmlns:g="http://base.google.com/ns/1.0"><channel><item><g:id>Shopify_1_11</g:id><link>https://almighty.tools/products/old</link></item><item><g:id>Shopify_2_22</g:id><link>https://almighty.tools/products/new</link></item></channel></rss>'
+        old = {'11': {'product_id': '1', 'strategy': 'product_first_image', 'source_url': 'https://cdn.shopify.com/old.jpg'}}
+        product = {'id': 2, 'variants': [{'id': 22}], 'featured_image': 'https://cdn.shopify.com/new.jpg'}
+        error = urllib.error.HTTPError('https://checkout.almighty.tools', 429, 'limit', {}, None)
+        with patch('build_axon_feed.urllib.request.urlopen', side_effect=[self.response(product), error, error]) as request, patch('build_axon_feed.time.sleep'):
+            result = shopify_images(raw, old)
+        self.assertEqual(request.call_args_list[0].args[0].full_url, 'https://checkout.almighty.tools/products/new.js')
+        self.assertEqual(set(result), {'11', '22'})
+        self.assertEqual(result['11'], old['11'])
+        self.assertEqual(result['22']['product_id'], '2')
+
+    def test_rate_limit_long_pause_is_not_shortened_and_unknown_variants_stop(self):
+        for value in ('120', 'nan', 'inf', 'Wed, 01 Jan 2100 00:00:00 GMT'):
+            error = urllib.error.HTTPError('https://checkout.almighty.tools', 429, 'limit', {'Retry-After': value}, None)
+            with self.subTest(value=value), patch('build_axon_feed.urllib.request.urlopen', side_effect=error) as request, patch('build_axon_feed.time.sleep') as sleep:
+                with self.assertRaisesRegex(AssertionError, 'No verified original image'):
+                    shopify_images(SOURCE.read_bytes(), {})
+                self.assertEqual(request.call_count, 1)
+                sleep.assert_not_called()
+
+    def test_corrupt_cache_cannot_supply_an_unverified_image(self):
+        previous = {i.findtext('g:id', namespaces=NS).split('_')[-1]: {
+            'product_id': i.findtext('g:item_group_id', namespaces=NS),
+            'strategy': 'product_first_image', 'source_url': 'https://untrusted.invalid/image.jpg'
+        } for i in self.source().findall('.//item')}
+        error = urllib.error.HTTPError('https://checkout.almighty.tools', 429, 'limit', {}, None)
+        with patch('build_axon_feed.urllib.request.urlopen', side_effect=error), patch('build_axon_feed.time.sleep'):
+            with self.assertRaisesRegex(AssertionError, 'Invalid verified original'):
+                shopify_images(SOURCE.read_bytes(), previous)
+
     def test_variant_color_photo_precedes_generic_cover(self):
         product = {'id': 1, 'featured_image': '//cdn.shopify.com/yellow.jpg',
                    'variants': [{'id': 2, 'featured_image': {'product_id':1, 'src':'https://cdn.shopify.com/blue.jpg'}}]}
@@ -176,3 +207,4 @@ class FeedSafety(unittest.TestCase):
 
 
 if __name__ == '__main__': unittest.main()
+

@@ -2,7 +2,7 @@
 import unittest
 import xml.etree.ElementTree as ET
 from prepare_german_feeds import build_country, german_link, quote_fields, meta_country_language, G
-from refresh_german_feeds import canonical_google_fields
+from refresh_german_feeds import canonical_google_fields, canonical_quotes
 
 
 class PreparationTests(unittest.TestCase):
@@ -52,6 +52,27 @@ class PreparationTests(unittest.TestCase):
             canonical_google_fields(raw,candidate.replace(b'Shopify_42_7',b'Shopify_42_8'),'DE')
         with self.assertRaisesRegex(ValueError,'price'):
             canonical_google_fields(raw.replace(b'999.00 EUR',b'999.00 USD'),candidate,'DE')
+
+    def test_canonical_source_refresh_preserves_all_commercial_fields_without_live_quotes(self):
+        for stock in ('in stock', 'out of stock', 'preorder', 'backorder'):
+            raw,pages,_=self.fixture()
+            raw=raw.replace(b'country=DE',b'country=DE&amp;currency=EUR').replace(b'in stock',stock.encode())
+            quotes=canonical_quotes(ET.ElementTree(ET.fromstring(raw)),'DE')
+            self.assertNotIn('http',quotes['test'])
+            actual,excluded,_=build_country(raw,'DE',pages,quotes)
+            item=ET.fromstring(actual).find('./channel/item')
+            self.assertEqual(excluded,[])
+            for field in ('price','sale_price','availability'):
+                self.assertEqual(item.findtext(G+field),ET.fromstring(raw).findtext('./channel/item/'+G+field))
+            final=canonical_google_fields(raw,actual,'DE')
+            self.assertIn(b'Werkzeug',final)
+
+    def test_invalid_canonical_source_is_rejected_instead_of_guessing(self):
+        raw,_,_=self.fixture()
+        raw=raw.replace(b'country=DE',b'country=DE&amp;currency=EUR')
+        for before,after in [(b'999.00 EUR',b'999.00 USD'),(b'998.00 EUR',b'1000.00 EUR'),(b'country=DE',b'country=AT'),(b'variant=7',b'variant=8'),(b'in stock',b'unknown')]:
+            with self.subTest(after=after),self.assertRaises(ValueError):
+                canonical_quotes(ET.ElementTree(ET.fromstring(raw.replace(before,after))),'DE')
 
     def test_combined_meta_urls_keep_country_variant_without_overriding_stock(self):
         raw,pages,quotes=self.fixture()
