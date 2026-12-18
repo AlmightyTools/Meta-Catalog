@@ -100,7 +100,18 @@ def shopify_images(xml_bytes, previous=None):
     previous = previous or {}
     rate_limited = False
     cached_products = 0
-    for entry in products.items():
+    # Resolve new variants first, before optional refreshes consume Shopify's
+    # request budget. A known product may gain a variant, so check every ID.
+    def has_verified_mapping(entry):
+        product_id, source = entry
+        return all(previous.get(v, {}).get('product_id') == product_id
+                   and previous[v].get('strategy') in {'product_first_image', 'variant_featured_image'}
+                   and urllib.parse.urlsplit(previous[v].get('source_url', '')).scheme == 'https'
+                   and urllib.parse.urlsplit(previous[v].get('source_url', '')).hostname == 'cdn.shopify.com'
+                   for v in source['variants'])
+
+    entries = sorted(products.items(), key=has_verified_mapping)
+    for entry in entries:
         product_id, source = entry
         mapping = None
         if not rate_limited:
@@ -111,12 +122,21 @@ def shopify_images(xml_bytes, previous=None):
                 except urllib.error.HTTPError as error:
                     if error.code != 429:
                         raise
-                    if attempt == 0:
-                        try: retry_after = float(error.headers.get('Retry-After', 2))
-                        except (TypeError, ValueError): retry_after = 2
-                        time.sleep(min(max(retry_after, 2), 60))
+                    retry_after = error.headers.get('Retry-After', '2')
+                    try:
+                        delay = float(retry_after)
+                    except ValueError:
+                        try:
+                            delay = (parsedate_to_datetime(retry_after) - datetime.now(timezone.utc)).total_seconds()
+                        except (ValueError, TypeError, OverflowError):
+                            delay = 2
+                    # Never retry earlier than Shopify requests. A long pause
+                    # uses verified mappings, or fails closed for a new variant.
+                    if attempt == 0 and math.isfinite(delay) and delay <= 60:
+                        time.sleep(max(delay, 2))
                     else:
                         rate_limited = True
+                        break
             if mapping:
                 time.sleep(.5)
         if mapping is None:
@@ -126,7 +146,7 @@ def shopify_images(xml_bytes, previous=None):
             for variant_id in source['variants']:
                 cached = previous.get(variant_id)
                 assert cached and cached['product_id'] == product_id, 'No verified original image for rate-limited variant'
-                assert cached['strategy'] in {'product_first_image', 'variant_featured_image'}
+                assert has_verified_mapping(entry), 'Invalid verified original image mapping'
                 mapping[variant_id] = cached
             cached_products += 1
         selected.update(mapping)
@@ -281,3 +301,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

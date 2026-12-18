@@ -72,7 +72,7 @@ def build_country(raw, country, pages, quotes, image_mapping=None):
         handle = path.split('/products/')[-1]
         vid = ident.rsplit('_', 1)[-1]
         market = quotes.get(handle)
-        if pid == STEAM or not market or market['http'] != 200 or vid not in market['variants']:
+        if pid == STEAM or not market or not (market.get('http') == 200 or (market.get('source') == 'canonical_regional_feed' and market.get('validated') is True)) or vid not in market['variants']:
             exclusions.append({'id': ident, 'reason': 'Steam regional launch not verified' if pid == STEAM else 'No exact contextual variant'})
             continue
         page = pages[path]
@@ -100,6 +100,8 @@ def build_country(raw, country, pages, quotes, image_mapping=None):
                 node.text = colors[node.text]
         item.find('link').text = german_link(original.findtext('link'), country)
         regular, sale, stock = quote_fields(market['variants'][vid])
+        if market.get('source') == 'canonical_regional_feed':
+            regular, sale, stock = (original.findtext(G+'price'), original.findtext(G+'sale_price') or '', original.findtext(G+'availability'))
         item.find(G+'price').text = regular
         prior_sale = item.find(G+'sale_price')
         if prior_sale is not None:
