@@ -444,5 +444,17 @@
       "Color": "Pink",
       "Offer": "A"
     }
+  },
+  "68573546283304": {
+    "product_id": "15560469676328",
+    "options": {
+      "Color": "White / Gold Trim"
+    }
+  },
+  "68800813662504": {
+    "product_id": "15560469676328",
+    "options": {
+      "Color": "White / Black Trim"
+    }
   }
 }
