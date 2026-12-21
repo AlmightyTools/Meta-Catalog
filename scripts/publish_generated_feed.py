@@ -13,12 +13,12 @@ import tempfile
 import time
 
 PROFILES = {
-    'german-commercial': (['test_sync_german_commercial.py', 'sync_german_commercial.py'], ['almighty-tools-gmc-de-de.xml', 'almighty-tools-gmc-at-de.xml', 'almighty-tools-gmc-ch-de.xml'], 'Sync German commercial fields with canonical market feeds'),
-    'german': (['test_prepare_german_feeds.py', 'refresh_german_feeds.py'], ['almighty-tools-gmc-*-de.xml', 'meta-language-de.csv', 'meta-language-country-de.csv', 'almighty-tools-chatgpt.csv'], 'Refresh authorized German product feeds'),
+    'german-commercial': (['test_feed_publication_scope.py', 'test_sync_german_commercial.py', 'sync_german_commercial.py'], ['almighty-tools-gmc-de-de.xml', 'almighty-tools-gmc-at-de.xml', 'almighty-tools-gmc-ch-de.xml'], 'Sync German commercial fields with canonical market feeds'),
+    'german': (['test_feed_publication_scope.py', 'test_prepare_german_feeds.py', 'refresh_german_feeds.py'], ['almighty-tools-gmc-*-de.xml', 'meta-language-de.csv', 'meta-language-country-de.csv', 'almighty-tools-chatgpt.csv'], 'Refresh authorized German product feeds'),
     'images': (['apply_gmc_image_overrides.py', 'apply_screwdriver_voltage_confirmation.py', 'apply_screwdriver_bit_profiles.py', 'enrich_gmc_screwdriver_descriptions.py'], ['almighty-tools-gmc-*.xml'], 'Restore verified product images and screwdriver description details'),
     'compat': (['build_gmc_au_nz_compat.py'], ['almighty-tools-gmc-au-nz-au-compat.xml', 'almighty-tools-gmc-au-nz-nz-compat.xml'], 'Refresh AU NZ campaign compatibility feeds'),
     'christmas': (['test_gmc_us_christmas.py', 'build_gmc_us_christmas.py'], ['almighty-tools-gmc-us-dup.xml'], 'Refresh US Christmas gift feed from current US catalog'),
-    'chatgpt': (['refresh_chatgpt_variant_options.py', 'refresh_chatgpt_qatar.py', 'refresh_chatgpt_german.py', 'build_chatgpt_feed.py', 'test_chatgpt_feed.py'], ['almighty-tools-chatgpt.csv', 'scripts/chatgpt-variant-options.json', 'scripts/chatgpt-qatar.xml', 'scripts/chatgpt-german-copy.json'], 'Refresh ChatGPT catalog for all Shopify markets'),
+    'chatgpt': (['test_feed_publication_scope.py', 'refresh_chatgpt_variant_options.py', 'refresh_chatgpt_qatar.py', 'refresh_chatgpt_german.py', 'build_chatgpt_feed.py', 'test_chatgpt_feed.py'], ['almighty-tools-chatgpt.csv', 'scripts/chatgpt-variant-options.json', 'scripts/chatgpt-qatar.xml', 'scripts/chatgpt-german-copy.json'], 'Refresh ChatGPT catalog for all Shopify markets'),
     'axon': (['test_axon_feed.py', 'build_axon_feed.py'], ['almighty-tools-axon-us.csv', 'scripts/axon-image-cache.json', 'scripts/axon-source-images.json', 'images/axon/*'], 'Refresh Axon US catalog from owned US feed'),
 }
 

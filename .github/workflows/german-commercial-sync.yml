@@ -6,6 +6,10 @@ on:
       - almighty-tools-gmc-de.xml
       - almighty-tools-gmc-at.xml
       - almighty-tools-gmc-ch.xml
+      - scripts/feed_publication_scope.py
+      - scripts/test_feed_publication_scope.py
+      - scripts/refresh_german_feeds.py
+      - scripts/prepare_german_feeds.py
       - scripts/sync_german_commercial.py
       - scripts/test_sync_german_commercial.py
       - .github/workflows/german-commercial-sync.yml

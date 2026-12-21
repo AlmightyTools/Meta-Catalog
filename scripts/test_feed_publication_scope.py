@@ -1,0 +1,54 @@
+import unittest
+from unittest.mock import patch
+from pathlib import Path
+import tempfile
+import xml.etree.ElementTree as ET
+from feed_publication_scope import localized_product_allowed, localized_item_allowed
+from prepare_german_feeds import build_country
+from build_chatgpt_feed import localized_source
+
+
+class PublicationScopeTests(unittest.TestCase):
+    def item(self, pid='15560469676328', handle='steamreach', vid='68573546283304'):
+        return ET.fromstring(f'<item xmlns:g="http://base.google.com/ns/1.0"><g:id>Shopify_{pid}_{vid}</g:id><g:item_group_id>{pid}</g:item_group_id><link>https://almighty.tools/products/{handle}?variant={vid}&amp;country=DE</link></item>')
+
+    def test_exact_english_only_decision_does_not_filter_other_products(self):
+        for language in ('en', 'es', 'fr', 'de'):
+            self.assertEqual(localized_product_allowed('15560469676328', 'steamreach', language), language == 'en')
+            self.assertTrue(localized_product_allowed('9700229054760', 'the-almighty-airbuddy', language))
+            self.assertTrue(localized_product_allowed('42', 'untranslated-other-product', language))
+
+    def test_identity_mismatch_fails_closed(self):
+        for pid, handle in [('42', 'steamreach'), ('15560469676328', 'another-product')]:
+            with self.assertRaisesRegex(ValueError, 'identity mismatch'):
+                localized_product_allowed(pid, handle, 'de')
+
+    def test_german_build_excludes_steamreach_without_requesting_missing_copy(self):
+        raw=b'<rss><channel><title>English</title><description>English</description></channel></rss>'
+        tree=ET.fromstring(raw); tree.find('channel').append(self.item())
+        out, excluded, _ = build_country(ET.tostring(tree), 'DE', {}, {})
+        self.assertEqual(ET.fromstring(out).findall('./channel/item'), [])
+        self.assertIn('English-only', excluded[0]['reason'])
+
+    def test_german_chatgpt_filters_only_approved_product_before_copy_lookup(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp); (root/'scripts').mkdir()
+            tree=ET.fromstring('<rss><channel/></rss>'); channel=tree.find('channel')
+            channel.append(self.item()); channel.append(self.item('9700229054760', 'the-almighty-airbuddy', '50362357154088'))
+            (root/'almighty-tools-gmc-de.xml').write_bytes(ET.tostring(tree))
+            (root/'scripts/chatgpt-german-copy.json').write_text('{"/products/the-almighty-airbuddy":{"title":"AirBuddy","description":"Deutsch"}}')
+            with patch('build_chatgpt_feed.ROOT', root):
+                out=ET.fromstring(localized_source('DE', 'de'))
+                self.assertEqual(len(out.findall('./channel/item')), 1)
+                self.assertIn('airbuddy', out.findtext('./channel/item/link'))
+                english=ET.fromstring(localized_source('DE', 'en'))
+                self.assertEqual(len(english.findall('./channel/item')), 2)
+                default_english=ET.fromstring(localized_source('DE', None))
+                self.assertEqual(len(default_english.findall('./channel/item')), 2)
+                (root/'scripts/chatgpt-german-copy.json').write_text('{}')
+                with self.assertRaises(KeyError):
+                    localized_source('DE', 'de')
+
+
+if __name__ == '__main__':
+    unittest.main()

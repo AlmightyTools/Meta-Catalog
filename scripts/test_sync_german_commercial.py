@@ -40,6 +40,24 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(sync(self.root), 0)
         self.assertEqual(saved, {c: self.localized(c).read_bytes() for c in MARKETS})
 
+    def test_exact_english_only_offers_do_not_block_commercial_sync(self):
+        for c in MARKETS:
+            path = self.root / f"almighty-tools-gmc-{c.lower()}.xml"
+            tree = ET.fromstring(path.read_bytes())
+            for variant in ("68573546283304", "68800813662504"):
+                item = ET.fromstring(feed(c, variant=variant)).find("./channel/item")
+                item.find(G + "id").text = f"Shopify_15560469676328_{variant}"
+                item.find(G + "item_group_id").text = "15560469676328"
+                item.find("link").text = item.findtext("link").replace("/products/test?", "/products/steamreach?")
+                tree.find("channel").append(item)
+            path.write_bytes(ET.tostring(tree))
+        sources = {c: (self.root / f"almighty-tools-gmc-{c.lower()}.xml").read_bytes() for c in MARKETS}
+        self.assertEqual(sync(self.root), 3)
+        for c in MARKETS:
+            self.assertEqual(len(ET.fromstring(self.localized(c).read_bytes()).findall("./channel/item")), 1)
+            self.assertEqual((self.root / f"almighty-tools-gmc-{c.lower()}.xml").read_bytes(), sources[c])
+        self.assertEqual(sync(self.root), 0)
+
     def test_mismatch_rejects_entire_batch(self):
         (self.root / 'almighty-tools-gmc-ch.xml').write_bytes(feed('CH', variant='999'))
         before = {c: self.localized(c).read_bytes() for c in MARKETS}

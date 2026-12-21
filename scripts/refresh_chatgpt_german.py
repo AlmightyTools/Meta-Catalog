@@ -1,12 +1,12 @@
 """Reuse real published German product copy; do not invent translated claims."""
 import concurrent.futures
 import json
-import urllib.request
-import subprocess
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 from pathlib import Path
+from feed_publication_scope import localized_item_allowed
+from refresh_german_feeds import fetch as fetch_public
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -29,9 +29,9 @@ class Schema(HTMLParser):
 
 def fetch(path):
     url = 'https://almighty.tools/de'+path
-    response = subprocess.run(['curl','--fail','--silent','--show-error','--max-time','45',url],capture_output=True,check=True)
+    response = fetch_public('/de'+path)
     parser = Schema()
-    parser.feed(response.stdout.decode())
+    parser.feed(response.decode())
     if parser.lang != 'de': raise ValueError('Wrong published German language')
     products = [json.loads(s) for s in parser.parts if s.strip()]
     products = [s for s in products if s.get('@type')=='Product']
@@ -42,7 +42,7 @@ def fetch(path):
 
 
 if __name__=='__main__':
-    paths = sorted({urlsplit(i.findtext('link')).path for i in ET.parse(ROOT/'almighty-tools-gmc-de.xml').findall('./channel/item')})
+    paths = sorted({urlsplit(i.findtext('link')).path for i in ET.parse(ROOT/'almighty-tools-gmc-de.xml').findall('./channel/item') if localized_item_allowed(i, 'de')})
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         result = dict(pool.map(fetch,paths))
     target = ROOT/'scripts/chatgpt-german-copy.json'

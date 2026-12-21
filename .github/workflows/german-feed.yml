@@ -6,6 +6,8 @@ on:
       - scripts/prepare_german_feeds.py
       - scripts/refresh_german_feeds.py
       - scripts/test_prepare_german_feeds.py
+      - scripts/feed_publication_scope.py
+      - scripts/test_feed_publication_scope.py
       - .github/workflows/german-feed.yml
   schedule:
     - cron: '12 * * * *'

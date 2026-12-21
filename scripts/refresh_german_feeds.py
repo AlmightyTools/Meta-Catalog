@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit,unquote,quote
 import xml.etree.ElementTree as ET
 from prepare_german_feeds import prepare,ROOT,G,MARKETS
+from feed_publication_scope import localized_item_allowed
 class Page(HTMLParser):
  def __init__(self):super().__init__();self.lang=None;self.noindex=False;self.ld=False;self.buf=[];self.products=[]
  def handle_starttag(self,t,attrs):
@@ -34,6 +35,8 @@ def canonical_google_fields(canonical, localized, country):
     def index(tree, exclude_steam=False):
         entries = {}
         for item in tree.findall('./channel/item'):
+            if exclude_steam and not localized_item_allowed(item, 'de'):
+                continue
             if exclude_steam and item.findtext(G+'item_group_id') == '10180583522600':
                 continue
             ident = item.findtext(G+'id')
@@ -124,7 +127,7 @@ def refresh():
  with tempfile.TemporaryDirectory(prefix='almighty-german-') as temp:
   e=Path(temp)/'evidence';o=Path(temp)/'output';e.mkdir()
   sources={c:ET.parse(ROOT/('almighty-tools-gmc-'+c.lower()+'.xml')) for c in MARKETS}
-  paths=sorted({unquote(urlsplit(i.findtext('link')).path) for t in sources.values() for i in t.findall('./channel/item')})
+  paths=sorted({unquote(urlsplit(i.findtext('link')).path) for t in sources.values() for i in t.findall('./channel/item') if localized_item_allowed(i, 'de')})
   def page(path):
    q=Page();q.feed(fetch('/de'+quote(path,safe='/')).decode());assert q.lang=='de' and not q.noindex and len(q.products)==1,'German production index gate failed: '+path
    d=q.products[0];images=d.get('image',[]);return path,{'http':200,'lang':'de','robots':['index, follow'],'title':d['name'],'description':d['description'],'images':[images] if isinstance(images,str) else images}

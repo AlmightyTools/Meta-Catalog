@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'scripts/*chatgpt*'
+      - 'scripts/feed_publication_scope.py'
+      - 'scripts/test_feed_publication_scope.py'
       - '.github/workflows/chatgpt-feed.yml'
   schedule:
     - cron: '23 * * * *'
