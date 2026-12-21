@@ -10,6 +10,7 @@ from decimal import Decimal
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlencode, urlsplit, urlunsplit
 import xml.etree.ElementTree as ET
+from feed_publication_scope import localized_item_allowed
 
 ROOT = Path(__file__).resolve().parents[1]
 G = '{http://base.google.com/ns/1.0}'
@@ -72,6 +73,9 @@ def build_country(raw, country, pages, quotes, image_mapping=None):
         handle = path.split('/products/')[-1]
         vid = ident.rsplit('_', 1)[-1]
         market = quotes.get(handle)
+        if not localized_item_allowed(original, 'de'):
+            exclusions.append({'id': ident, 'reason': 'Approved English-only product; storefront PR 965'})
+            continue
         if pid == STEAM or not market or not (market.get('http') == 200 or (market.get('source') == 'canonical_regional_feed' and market.get('validated') is True)) or vid not in market['variants']:
             exclusions.append({'id': ident, 'reason': 'Steam regional launch not verified' if pid == STEAM else 'No exact contextual variant'})
             continue

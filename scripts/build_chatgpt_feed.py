@@ -8,6 +8,7 @@ import xml.etree.ElementTree as ET
 from decimal import Decimal
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit, urlunsplit, urlencode
+from feed_publication_scope import localized_item_allowed
 
 ROOT = Path(__file__).resolve().parents[1]
 G = '{http://base.google.com/ns/1.0}'
@@ -26,6 +27,13 @@ def localized_source(country, locale):
     if locale in {'es','fr'}:
         source = ROOT/('almighty-tools-gmc-'+country.lower()+'-'+locale+'.xml')
     raw = source.read_bytes()
+    if locale in {'es', 'fr', 'de'}:
+        tree = ET.fromstring(raw)
+        channel = tree.find('channel')
+        for item in list(channel.findall('item')):
+            if not localized_item_allowed(item, locale):
+                channel.remove(item)
+        raw = ET.tostring(tree, encoding='utf-8')
     if locale == 'de':
         tree = ET.fromstring(raw)
         copy = json.loads((ROOT/'scripts/chatgpt-german-copy.json').read_text())
