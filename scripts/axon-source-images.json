@@ -608,5 +608,25 @@
     "product_id": "15560469676328",
     "source_url": "https://cdn.shopify.com/s/files/1/0846/4433/1816/files/steamreach-white-black-trim.webp?v=1797597737",
     "strategy": "variant_featured_image"
+  },
+  "68913707516200": {
+    "product_id": "9641879535912",
+    "source_url": "https://cdn.shopify.com/s/files/1/0846/4433/1816/files/The_Almighty_Cyber_HeadLamp_001.webp?v=1746452470",
+    "strategy": "product_first_image"
+  },
+  "68913707614504": {
+    "product_id": "9346610856232",
+    "source_url": "https://cdn.shopify.com/s/files/1/0846/4433/1816/files/TheAlmighty_PortableScrewdriverSet46in11.webp?v=1762848030",
+    "strategy": "product_first_image"
+  },
+  "68913710530856": {
+    "product_id": "9354055549224",
+    "source_url": "https://cdn.shopify.com/s/files/1/0846/4433/1816/files/TheAlmighty_Vacuum.001.webp?v=1720729071",
+    "strategy": "product_first_image"
+  },
+  "68913710629160": {
+    "product_id": "9839661842728",
+    "source_url": "https://cdn.shopify.com/s/files/1/0846/4433/1816/files/The_Almighty_Protection_Mask_022.webp?v=1779262425",
+    "strategy": "product_first_image"
   }
 }
