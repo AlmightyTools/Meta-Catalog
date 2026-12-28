@@ -1988,7 +1988,7 @@
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Other-Tools</g:custom_label_4>
     <g:shipping_weight>0.1 g</g:shipping_weight>
-    <g:inventory>10202</g:inventory>
+    <g:inventory>10201</g:inventory>
   </item>
   <item>
     <g:id>50292856193320</g:id>
@@ -2759,7 +2759,7 @@
     <g:custom_label_2>bestseller</g:custom_label_2>
     <g:custom_label_4>Cat-All-Tools,Cat-Screwdrivers</g:custom_label_4>
     <g:shipping_weight>1 kg</g:shipping_weight>
-    <g:inventory>10462</g:inventory>
+    <g:inventory>10461</g:inventory>
   </item>
   <item>
     <g:id>50585409945896</g:id>
@@ -2996,7 +2996,7 @@
     <g:custom_label_0>Carabiner</g:custom_label_0>
     <g:custom_label_1>regular</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Other-Tools</g:custom_label_4>
-    <g:inventory>9996</g:inventory>
+    <g:inventory>9994</g:inventory>
   </item>
   <item>
     <g:id>50625292861736</g:id>
@@ -3936,7 +3936,7 @@
     <g:custom_label_0>Cutters</g:custom_label_0>
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Other-Tools</g:custom_label_4>
-    <g:inventory>6968</g:inventory>
+    <g:inventory>6965</g:inventory>
   </item>
   <item>
     <g:id>52197493801256</g:id>
@@ -3967,7 +3967,7 @@
     <g:custom_label_0>Cutters</g:custom_label_0>
     <g:custom_label_1>sale</g:custom_label_1>
     <g:custom_label_4>Cat-All-Tools,Cat-Other-Tools</g:custom_label_4>
-    <g:inventory>9256</g:inventory>
+    <g:inventory>9255</g:inventory>
   </item>
   <item>
     <g:id>68573546283304</g:id>
