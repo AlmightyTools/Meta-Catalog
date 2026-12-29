@@ -347,18 +347,6 @@
       "Options": "4 Sets"
     }
   },
-  "50625292828968": {
-    "product_id": "9793270153512",
-    "options": {
-      "Material": "Titanium"
-    }
-  },
-  "50625292861736": {
-    "product_id": "9793270153512",
-    "options": {
-      "Material": "Aluminum"
-    }
-  },
   "50626779349288": {
     "product_id": "9796679106856",
     "options": {
@@ -469,16 +457,60 @@
       "Offer": "A"
     }
   },
-  "68573546283304": {
+  "69000030814504": {
     "product_id": "15560469676328",
     "options": {
-      "Color": "White / Gold Trim"
+      "Color": "White / Gold Trim",
+      "Offer": "A"
     }
   },
-  "68800813662504": {
+  "69000030847272": {
     "product_id": "15560469676328",
     "options": {
-      "Color": "White / Black Trim"
+      "Color": "White / Gold Trim",
+      "Offer": "B"
+    }
+  },
+  "69000030880040": {
+    "product_id": "15560469676328",
+    "options": {
+      "Color": "White / Gold Trim",
+      "Offer": "C"
+    }
+  },
+  "69000030912808": {
+    "product_id": "15560469676328",
+    "options": {
+      "Color": "White / Gold Trim",
+      "Offer": "D"
+    }
+  },
+  "69000030945576": {
+    "product_id": "15560469676328",
+    "options": {
+      "Color": "White / Black Trim",
+      "Offer": "A"
+    }
+  },
+  "69000030978344": {
+    "product_id": "15560469676328",
+    "options": {
+      "Color": "White / Black Trim",
+      "Offer": "B"
+    }
+  },
+  "69000031011112": {
+    "product_id": "15560469676328",
+    "options": {
+      "Color": "White / Black Trim",
+      "Offer": "C"
+    }
+  },
+  "69000031043880": {
+    "product_id": "15560469676328",
+    "options": {
+      "Color": "White / Black Trim",
+      "Offer": "D"
     }
   }
 }
