@@ -123,15 +123,27 @@ def canonical_quotes(tree, country):
         raise ValueError('Empty canonical regional feed')
     return quotes
 
+def read_german_pages(paths):
+    """Use the same indexability and product-content gates for all German rebuilds."""
+    def page(path):
+        parsed = Page()
+        parsed.feed(fetch('/de' + quote(path, safe='/')).decode())
+        if parsed.lang != 'de' or parsed.noindex or len(parsed.products) != 1:
+            raise ValueError('German production index gate failed: ' + path)
+        product = parsed.products[0]
+        images = product.get('image', [])
+        return path, {'http': 200, 'lang': 'de', 'robots': ['index, follow'],
+                      'title': product['name'], 'description': product['description'],
+                      'images': [images] if isinstance(images, str) else images}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+        return dict(pool.map(page, sorted(set(paths))))
+
 def refresh():
  with tempfile.TemporaryDirectory(prefix='almighty-german-') as temp:
   e=Path(temp)/'evidence';o=Path(temp)/'output';e.mkdir()
   sources={c:ET.parse(ROOT/('almighty-tools-gmc-'+c.lower()+'.xml')) for c in MARKETS}
   paths=sorted({unquote(urlsplit(i.findtext('link')).path) for t in sources.values() for i in t.findall('./channel/item') if localized_item_allowed(i, 'de')})
-  def page(path):
-   q=Page();q.feed(fetch('/de'+quote(path,safe='/')).decode());assert q.lang=='de' and not q.noindex and len(q.products)==1,'German production index gate failed: '+path
-   d=q.products[0];images=d.get('image',[]);return path,{'http':200,'lang':'de','robots':['index, follow'],'title':d['name'],'description':d['description'],'images':[images] if isinstance(images,str) else images}
-  with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:pages=dict(pool.map(page,paths))
+  pages=read_german_pages(paths)
   quotes={c:canonical_quotes(t,c) for c,t in sources.items()}
   for name,data in [('german-pages.json',pages),('market-quotes.json',quotes),('exact-localized-variant-images.json',{}),('collection-proof.json',{'checked_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()})]:
    (e/name).write_text(json.dumps(data,ensure_ascii=False))
