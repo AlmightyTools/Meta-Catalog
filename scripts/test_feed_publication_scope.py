@@ -14,18 +14,19 @@ class PublicationScopeTests(unittest.TestCase):
 
     def test_exact_english_only_decision_does_not_filter_other_products(self):
         for language in ('en', 'es', 'fr', 'de'):
-            self.assertEqual(localized_product_allowed('15560469676328', 'steamreach', language), language == 'en')
+            for handle in ('steamreach', 'the-almighty-pro-cleaner'):
+                self.assertEqual(localized_product_allowed('15560469676328', handle, language), language == 'en')
             self.assertTrue(localized_product_allowed('9700229054760', 'the-almighty-airbuddy', language))
             self.assertTrue(localized_product_allowed('42', 'untranslated-other-product', language))
 
     def test_identity_mismatch_fails_closed(self):
-        for pid, handle in [('42', 'steamreach'), ('15560469676328', 'another-product')]:
+        for pid, handle in [('42', 'steamreach'), ('42', 'the-almighty-pro-cleaner'), ('15560469676328', 'another-product')]:
             with self.assertRaisesRegex(ValueError, 'identity mismatch'):
                 localized_product_allowed(pid, handle, 'de')
 
     def test_german_build_excludes_steamreach_without_requesting_missing_copy(self):
         raw=b'<rss><channel><title>English</title><description>English</description></channel></rss>'
-        tree=ET.fromstring(raw); tree.find('channel').append(self.item())
+        tree=ET.fromstring(raw); tree.find('channel').append(self.item(handle='the-almighty-pro-cleaner'))
         out, excluded, _ = build_country(ET.tostring(tree), 'DE', {}, {})
         self.assertEqual(ET.fromstring(out).findall('./channel/item'), [])
         self.assertIn('English-only', excluded[0]['reason'])
@@ -34,7 +35,7 @@ class PublicationScopeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp); (root/'scripts').mkdir()
             tree=ET.fromstring('<rss><channel/></rss>'); channel=tree.find('channel')
-            channel.append(self.item()); channel.append(self.item('9700229054760', 'the-almighty-airbuddy', '50362357154088'))
+            channel.append(self.item(handle='the-almighty-pro-cleaner')); channel.append(self.item('9700229054760', 'the-almighty-airbuddy', '50362357154088'))
             (root/'almighty-tools-gmc-de.xml').write_bytes(ET.tostring(tree))
             (root/'scripts/chatgpt-german-copy.json').write_text('{"/products/the-almighty-airbuddy":{"title":"AirBuddy","description":"Deutsch"}}')
             with patch('build_chatgpt_feed.ROOT', root):
