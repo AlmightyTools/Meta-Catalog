@@ -1,11 +1,14 @@
 """Mirror validated canonical commercial fields and reconcile approved offer changes."""
 import copy
+import json
+import re
+import time
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 import xml.etree.ElementTree as ET
 from feed_publication_scope import localized_item_allowed
 from prepare_german_feeds import build_country, STEAM
-from refresh_german_feeds import COMMERCIAL_FIELDS, canonical_google_fields, canonical_quotes, read_german_pages
+from refresh_german_feeds import COMMERCIAL_FIELDS, canonical_google_fields, canonical_quotes, read_german_pages, fetch
 
 G = '{http://base.google.com/ns/1.0}'
 MARKETS = ('DE', 'AT', 'CH')
@@ -30,24 +33,65 @@ def index(tree):
     return entries
 
 
-def validate_retirement(ident, item, source, target, country):
-    public = RETIRED_HIDDEN.get(ident)
-    if not public or public not in source or public not in target:
-        raise ValueError('Unexpected German offer removal; publication withheld')
+def retirement_identity(ident, item, country):
+    if not re.fullmatch(r'Shopify_[0-9]+_[0-9]+', ident):
+        raise ValueError('Unexpected retired German offer identity')
     _, product, variant = ident.split('_')
     parsed = urlsplit(item.findtext('link') or '')
     query = parse_qs(parsed.query)
     if (item.findtext(G+'item_group_id') != product or parsed.scheme != 'https'
-        or parsed.hostname != 'almighty.tools' or not parsed.path.startswith('/de/products/')
+        or parsed.hostname != 'almighty.tools' or not re.fullmatch(r'/de/products/[a-z0-9-]+', parsed.path)
         or query.get('variant') != [variant] or query.get('country') != [country]
         or query.get('currency') != ['EUR']):
         raise ValueError('Unexpected retired German offer identity')
+    return product, parsed.path.rsplit('/', 1)[-1]
 
 
-def sync(root, page_reader=read_german_pages):
+def read_retirement_snapshot(country):
+    return json.loads(fetch(f'/price-snapshots/{country}.json'))
+
+
+def confirmed_unavailable(snapshot, country, handle, now_ms):
+    if not isinstance(snapshot, dict) or snapshot.get('country') != country:
+        return False
+    if not re.fullmatch(r'[0-9a-f]{64}', str(snapshot.get('revision', ''))):
+        return False
+    quotes = snapshot.get('quotes')
+    entry = quotes.get(handle) if isinstance(quotes, dict) else None
+    if not isinstance(entry, dict) or entry.get('status') != 404:
+        return False
+    quoted, expires = entry.get('quotedAt'), entry.get('expiresAt')
+    return (type(quoted) is int and type(expires) is int and quoted <= now_ms < expires
+            and expires - quoted <= 86_400_000
+            and entry.get('data') == {'error': 'Product unavailable in this country'})
+
+
+def validate_retirement(ident, item, source, target, country, snapshot_reader, snapshots, now_ms):
+    product, handle = retirement_identity(ident, item, country)
+    public = RETIRED_HIDDEN.get(ident)
+    if public:
+        if public not in source or public not in target:
+            raise ValueError('Unexpected German offer removal; publication withheld')
+        return
+    # Only a whole product removed from the eligible canonical feed can use
+    # this path. Independent, fresh market-specific unavailability is required.
+    # Variant-only removals and transient/missing/expired responses still fail.
+    if any(row.findtext(G+'item_group_id') == product or
+           urlsplit(row.findtext('link') or '').path.rsplit('/', 1)[-1] == handle
+           for row in source.values()):
+        raise ValueError('Unexpected German offer removal; publication withheld')
+    if country not in snapshots:
+        snapshots[country] = snapshot_reader(country)
+    if not confirmed_unavailable(snapshots[country], country, handle, now_ms):
+        raise ValueError('Unexpected German offer removal; publication withheld')
+
+
+def sync(root, page_reader=read_german_pages, snapshot_reader=read_retirement_snapshot, now_ms=None):
     candidates = []
     plans = []
     new_paths = set()
+    snapshots = {}
+    now_ms = int(time.time() * 1000) if now_ms is None else now_ms
     for country in MARKETS:
         canonical = root / f'almighty-tools-gmc-{country.lower()}.xml'
         localized = root / f'almighty-tools-gmc-{country.lower()}-de.xml'
@@ -63,7 +107,7 @@ def sync(root, page_reader=read_german_pages):
         added = source.keys() - target.keys()
         removed = target.keys() - source.keys()
         for ident in sorted(removed):
-            validate_retirement(ident, target[ident], source, target, country)
+            validate_retirement(ident, target[ident], source, target, country, snapshot_reader, snapshots, now_ms)
             target_tree.find('channel').remove(target[ident])
         quotes = canonical_quotes(source_tree, country) if added or removed else None
         for ident in added:
