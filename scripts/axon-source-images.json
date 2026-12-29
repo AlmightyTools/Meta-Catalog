@@ -389,16 +389,6 @@
     "source_url": "https://cdn.shopify.com/s/files/1/0846/4433/1816/files/The_Almighty_Tape_Measure_019.webp?v=1757061313",
     "strategy": "product_first_image"
   },
-  "50625292828968": {
-    "product_id": "9793270153512",
-    "source_url": "https://cdn.shopify.com/s/files/1/0846/4433/1816/files/The_Almighty_Carabiner_003.webp?v=1757773140",
-    "strategy": "variant_featured_image"
-  },
-  "50625292861736": {
-    "product_id": "9793270153512",
-    "source_url": "https://cdn.shopify.com/s/files/1/0846/4433/1816/files/The_Almighty_Carabiner_002.webp?v=1757773140",
-    "strategy": "variant_featured_image"
-  },
   "50626779349288": {
     "product_id": "9796679106856",
     "source_url": "https://cdn.shopify.com/s/files/1/0846/4433/1816/files/The_Almighty_Ruler_Pink_013.webp?v=1759501977",
@@ -599,16 +589,6 @@
     "source_url": "https://cdn.shopify.com/s/files/1/0846/4433/1816/files/The_Almighty_Cut_020.webp?v=1786021760",
     "strategy": "product_first_image"
   },
-  "68573546283304": {
-    "product_id": "15560469676328",
-    "source_url": "https://cdn.shopify.com/s/files/1/0846/4433/1816/files/steamreach-white-gold-trim.webp?v=1797597737",
-    "strategy": "variant_featured_image"
-  },
-  "68800813662504": {
-    "product_id": "15560469676328",
-    "source_url": "https://cdn.shopify.com/s/files/1/0846/4433/1816/files/steamreach-white-black-trim.webp?v=1797597737",
-    "strategy": "variant_featured_image"
-  },
   "68913707614504": {
     "product_id": "9346610856232",
     "source_url": "https://cdn.shopify.com/s/files/1/0846/4433/1816/files/TheAlmighty_PortableScrewdriverSet46in11.webp?v=1762848030",
@@ -617,6 +597,46 @@
   "68913710629160": {
     "product_id": "9839661842728",
     "source_url": "https://cdn.shopify.com/s/files/1/0846/4433/1816/files/The_Almighty_Protection_Mask_022.webp?v=1779262425",
+    "strategy": "product_first_image"
+  },
+  "69000030814504": {
+    "product_id": "15560469676328",
+    "source_url": "https://cdn.shopify.com/s/files/1/0846/4433/1816/files/steamreach-attachments.webp?v=1797597737",
+    "strategy": "product_first_image"
+  },
+  "69000030847272": {
+    "product_id": "15560469676328",
+    "source_url": "https://cdn.shopify.com/s/files/1/0846/4433/1816/files/steamreach-attachments.webp?v=1797597737",
+    "strategy": "product_first_image"
+  },
+  "69000030880040": {
+    "product_id": "15560469676328",
+    "source_url": "https://cdn.shopify.com/s/files/1/0846/4433/1816/files/steamreach-attachments.webp?v=1797597737",
+    "strategy": "product_first_image"
+  },
+  "69000030912808": {
+    "product_id": "15560469676328",
+    "source_url": "https://cdn.shopify.com/s/files/1/0846/4433/1816/files/steamreach-attachments.webp?v=1797597737",
+    "strategy": "product_first_image"
+  },
+  "69000030945576": {
+    "product_id": "15560469676328",
+    "source_url": "https://cdn.shopify.com/s/files/1/0846/4433/1816/files/steamreach-attachments.webp?v=1797597737",
+    "strategy": "product_first_image"
+  },
+  "69000030978344": {
+    "product_id": "15560469676328",
+    "source_url": "https://cdn.shopify.com/s/files/1/0846/4433/1816/files/steamreach-attachments.webp?v=1797597737",
+    "strategy": "product_first_image"
+  },
+  "69000031011112": {
+    "product_id": "15560469676328",
+    "source_url": "https://cdn.shopify.com/s/files/1/0846/4433/1816/files/steamreach-attachments.webp?v=1797597737",
+    "strategy": "product_first_image"
+  },
+  "69000031043880": {
+    "product_id": "15560469676328",
+    "source_url": "https://cdn.shopify.com/s/files/1/0846/4433/1816/files/steamreach-attachments.webp?v=1797597737",
     "strategy": "product_first_image"
   }
 }
