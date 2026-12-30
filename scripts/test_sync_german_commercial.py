@@ -101,6 +101,40 @@ class SyncTests(unittest.TestCase):
             sync(self.root)
         self.assertEqual(before, {c: self.localized(c).read_bytes() for c in MARKETS})
 
+    def test_whole_product_retirement_requires_fresh_market_unavailability(self):
+        ids = ('Shopify_9793270153512_50625292828968', 'Shopify_9793270153512_50625292861736')
+        for country in MARKETS:
+            for ident in ids:
+                self.append_offer(country, ident, de=True)
+            tree = ET.fromstring(self.localized(country).read_bytes())
+            for item in tree.findall('./channel/item'):
+                if item.findtext(G+'id') in ids:
+                    item.find('link').text = item.findtext('link').replace('/products/test?', '/products/the-almighty-carabiner?')
+            self.localized(country).write_bytes(ET.tostring(tree))
+        now = 1000000
+        def snapshot(country):
+            return {'country': country, 'revision': 'a'*64, 'quotes': {'the-almighty-carabiner': {
+                'status': 404, 'quotedAt': now-1000, 'expiresAt': now+1000,
+                'data': {'error': 'Product unavailable in this country'}}}}
+        before = {c: self.localized(c).read_bytes() for c in MARKETS}
+        for change in ({'status': 503}, {'expiresAt': now}, {'data': {'error': 'timeout'}}, {'status': 200}):
+            def invalid(country):
+                row = snapshot(country)
+                if country == 'CH': row['quotes']['the-almighty-carabiner'].update(change)
+                return row
+            with self.assertRaisesRegex(ValueError, 'Unexpected German offer removal'):
+                sync(self.root, snapshot_reader=invalid, now_ms=now)
+            self.assertEqual(before, {c: self.localized(c).read_bytes() for c in MARKETS})
+        requested = []
+        def verified(country):
+            requested.append(country)
+            return snapshot(country)
+        self.assertEqual(sync(self.root, snapshot_reader=verified, now_ms=now), 3)
+        self.assertEqual(requested, list(MARKETS))
+        for country in MARKETS:
+            self.assertEqual([i.findtext(G+'id') for i in ET.fromstring(self.localized(country).read_bytes()).findall('./channel/item')], ['Shopify_456_123'])
+        self.assertEqual(sync(self.root, snapshot_reader=lambda _: self.fail('Already reconciled'), now_ms=now), 0)
+
     def test_verified_new_offer_preserves_existing_localization(self):
         self.append_offer('DE', 'Shopify_456_999')
         calls = []
