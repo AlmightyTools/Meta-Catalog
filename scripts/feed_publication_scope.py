@@ -4,6 +4,20 @@ from urllib.parse import unquote, urlsplit
 G = '{http://base.google.com/ns/1.0}'
 STEAMREACH_ID = '15560469676328'
 STEAMREACH_HANDLES = frozenset({'steamreach', 'the-almighty-pro-cleaner'})
+STEAM_CLEANER_ID = '10180583522600'
+STEAM_VARIANTS = {
+    **dict.fromkeys(('US', 'CA', 'MX', 'CO'), '51523663364392'),
+    **dict.fromkeys(('AU', 'NZ'), '68258444476712'),
+    **dict.fromkeys(('AT', 'BE', 'DE', 'ES', 'FI', 'FR', 'GR', 'NL', 'NO', 'PT', 'SE'), '68258444509480'),
+}
+
+
+def regional_steam_item_allowed(item, country):
+    """Match the owner-approved storefront plug/market routing for Steam Cleaner."""
+    if item.findtext(G+'item_group_id') != STEAM_CLEANER_ID:
+        return True
+    variant = STEAM_VARIANTS.get(country)
+    return bool(variant and item.findtext(G+'id') == f'Shopify_{STEAM_CLEANER_ID}_{variant}')
 
 
 def localized_product_allowed(product_id, handle, language):

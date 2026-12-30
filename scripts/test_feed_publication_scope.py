@@ -3,9 +3,10 @@ from unittest.mock import patch
 from pathlib import Path
 import tempfile
 import xml.etree.ElementTree as ET
-from feed_publication_scope import localized_product_allowed, localized_item_allowed
+from feed_publication_scope import localized_product_allowed, localized_item_allowed, regional_steam_item_allowed
 from prepare_german_feeds import build_country
 from build_chatgpt_feed import localized_source
+from refresh_chatgpt_qatar import refresh as refresh_qatar
 
 
 class PublicationScopeTests(unittest.TestCase):
@@ -23,6 +24,36 @@ class PublicationScopeTests(unittest.TestCase):
         for pid, handle in [('42', 'steamreach'), ('42', 'the-almighty-pro-cleaner'), ('15560469676328', 'another-product')]:
             with self.assertRaisesRegex(ValueError, 'identity mismatch'):
                 localized_product_allowed(pid, handle, 'de')
+
+    def test_qatar_source_omits_only_regionally_unavailable_steam(self):
+        steam = self.item('10180583522600', 'the-almighty-steam-cleaner', '51523663364392')
+        self.assertFalse(regional_steam_item_allowed(steam, 'QA'))
+        self.assertTrue(regional_steam_item_allowed(steam, 'US'))
+        self.assertTrue(regional_steam_item_allowed(steam, 'MX'))
+        g = '{http://base.google.com/ns/1.0}'
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root/'scripts').mkdir()
+            tree = ET.fromstring('<rss><channel/></rss>')
+            channel = tree.find('channel')
+            channel.append(steam)
+            prices = {}
+            for index in range(100):
+                vid = str(10000000000000 + index)
+                item = self.item('12345678901234', 'ordinary-product', vid)
+                ET.SubElement(item, g+'price').text = '12.00 USD'
+                ET.SubElement(item, g+'availability').text = 'in stock'
+                channel.append(item)
+                prices[vid] = {'price':{'amount':'42.00','currencyCode':'QAR'}, 'availableForSale':index != 0}
+            (root/'almighty-tools-gmc-us.xml').write_bytes(ET.tostring(tree))
+            with patch('refresh_chatgpt_qatar.ROOT',root), patch('refresh_chatgpt_qatar.fetch',return_value=prices) as fetch:
+                refresh_qatar()
+            fetch.assert_called_once_with(['ordinary-product'])
+            result = ET.parse(root/'scripts/chatgpt-qatar.xml').findall('./channel/item')
+            self.assertEqual(len(result),100)
+            self.assertEqual(result[0].findtext(g+'availability'),'out of stock')
+            self.assertEqual(result[1].findtext(g+'price'),'42.00 QAR')
+            self.assertTrue(all(item.findtext(g+'item_group_id')=='12345678901234' for item in result))
 
     def test_german_build_excludes_steamreach_without_requesting_missing_copy(self):
         raw=b'<rss><channel><title>English</title><description>English</description></channel></rss>'
