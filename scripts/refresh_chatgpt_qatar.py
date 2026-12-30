@@ -7,6 +7,7 @@ import concurrent.futures
 import json
 import urllib.request
 from feed_public_json import read_json
+from feed_publication_scope import regional_steam_item_allowed
 import xml.etree.ElementTree as ET
 from decimal import Decimal
 from pathlib import Path
@@ -39,7 +40,13 @@ def fetch(handles):
 
 def refresh():
     root = ET.parse(ROOT/'almighty-tools-gmc-us.xml')
-    items = root.findall('./channel/item')
+    channel = root.getroot().find('channel')
+    # Shopify contextual listings may include a plug version that the live
+    # storefront will not sell in Qatar. Reuse the same regional gate as CSV.
+    for item in list(channel.findall('item')):
+        if not regional_steam_item_allowed(item, 'QA'):
+            channel.remove(item)
+    items = channel.findall('item')
     handles = sorted({unquote(urlsplit(i.findtext('link')).path.split('/')[-1]) for i in items})
     batches = [handles[i:i+3] for i in range(0,len(handles),3)]
     prices = {}
