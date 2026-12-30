@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 from feed_publication_scope import localized_product_allowed, localized_item_allowed, regional_steam_item_allowed
 from prepare_german_feeds import build_country
 from build_chatgpt_feed import localized_source
-from refresh_chatgpt_qatar import refresh as refresh_qatar
+from refresh_chatgpt_qatar import refresh as refresh_qatar, fetch as fetch_qatar
 
 
 class PublicationScopeTests(unittest.TestCase):
@@ -44,16 +44,43 @@ class PublicationScopeTests(unittest.TestCase):
                 ET.SubElement(item, g+'price').text = '12.00 USD'
                 ET.SubElement(item, g+'availability').text = 'in stock'
                 channel.append(item)
-                prices[vid] = {'price':{'amount':'42.00','currencyCode':'QAR'}, 'availableForSale':index != 0}
+                prices[vid] = ('ordinary-product', {'price':{'amount':'42.00','currencyCode':'QAR'}, 'availableForSale':index != 0})
             (root/'almighty-tools-gmc-us.xml').write_bytes(ET.tostring(tree))
-            with patch('refresh_chatgpt_qatar.ROOT',root), patch('refresh_chatgpt_qatar.fetch',return_value=prices) as fetch:
+            revision = ('current', {'ordinary-product':1000})
+            with patch('refresh_chatgpt_qatar.ROOT',root), patch('refresh_chatgpt_qatar.read_revision',return_value=revision), patch('refresh_chatgpt_qatar.fetch',return_value=prices) as fetch:
                 refresh_qatar()
-            fetch.assert_called_once_with(['ordinary-product'])
+            fetch.assert_called_once_with(['ordinary-product'], revision[1])
             result = ET.parse(root/'scripts/chatgpt-qatar.xml').findall('./channel/item')
             self.assertEqual(len(result),100)
             self.assertEqual(result[0].findtext(g+'availability'),'out of stock')
             self.assertEqual(result[1].findtext(g+'price'),'42.00 QAR')
             self.assertTrue(all(item.findtext(g+'item_group_id')=='12345678901234' for item in result))
+            # A changed revision must leave the prior file byte-for-byte intact.
+            target = root/'scripts/chatgpt-qatar.xml'
+            before = target.read_bytes()
+            with patch('refresh_chatgpt_qatar.ROOT',root), patch('refresh_chatgpt_qatar.read_revision',side_effect=[revision, ('new',revision[1])]), patch('refresh_chatgpt_qatar.fetch',return_value=prices):
+                with self.assertRaisesRegex(ValueError, 'revision changed'):
+                    refresh_qatar()
+            self.assertEqual(target.read_bytes(), before)
+
+    def test_qatar_market_batch_rejects_stale_fallback_and_wrong_currency(self):
+        import copy
+        good = {'country':'QA','quotes':[{'handle':'ordinary-product','status':200,'state':'stored',
+            'quotedAt':1000,'expiresAt':86401000,'data':{'country':'QA','product':{'handle':'ordinary-product',
+            'variants':{'pageInfo':{'hasNextPage':False},'nodes':[{'id':'gid://shopify/ProductVariant/123',
+            'availableForSale':True,'price':{'amount':'42.00','currencyCode':'QAR'}}]}}}}]}
+        with patch('refresh_chatgpt_qatar.time.time',return_value=2), patch('refresh_chatgpt_qatar.read_market',return_value=good):
+            self.assertEqual(fetch_qatar(['ordinary-product'], {'ordinary-product':1000})['123'][1]['price']['amount'],'42.00')
+        invalid = [lambda q:q.update(state='fallback'), lambda q:q.update(quotedAt=999),
+                   lambda q:q.update(expiresAt=1999), lambda q:q['data'].update(country='US'),
+                   lambda q:q['data']['product']['variants']['nodes'][0]['price'].update(currencyCode='USD'),
+                   lambda q:q['data']['product']['variants']['pageInfo'].update(hasNextPage=True)]
+        for alter in invalid:
+            fixture = copy.deepcopy(good)
+            alter(fixture['quotes'][0])
+            with patch('refresh_chatgpt_qatar.time.time',return_value=2), patch('refresh_chatgpt_qatar.read_market',return_value=fixture):
+                with self.assertRaises(ValueError):
+                    fetch_qatar(['ordinary-product'], {'ordinary-product':1000})
 
     def test_german_build_excludes_steamreach_without_requesting_missing_copy(self):
         raw=b'<rss><channel><title>English</title><description>English</description></channel></rss>'
