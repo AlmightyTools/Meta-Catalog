@@ -157,7 +157,7 @@ id,override,price,sale_price,availability,link
 47767778558248,GB,66.67 GBP,40.00 GBP,in stock,https://almighty.tools/products/the-almighty-ratchet-wrench-set?variant=47767778558248&country=GB&currency=GBP
 47767778558248,GR,80.95 EUR,48.95 EUR,in stock,https://almighty.tools/products/the-almighty-ratchet-wrench-set?variant=47767778558248&country=GR&currency=EUR
 47767778558248,IE,80.95 EUR,48.95 EUR,in stock,https://almighty.tools/products/the-almighty-ratchet-wrench-set?variant=47767778558248&country=IE&currency=EUR
-47767778558248,IL,285.00 ILS,171.00 ILS,in stock,https://almighty.tools/products/the-almighty-ratchet-wrench-set?variant=47767778558248&country=IL&currency=ILS
+47767778558248,IL,284.00 ILS,171.00 ILS,in stock,https://almighty.tools/products/the-almighty-ratchet-wrench-set?variant=47767778558248&country=IL&currency=ILS
 47767778558248,IT,80.95 EUR,48.95 EUR,in stock,https://almighty.tools/products/the-almighty-ratchet-wrench-set?variant=47767778558248&country=IT&currency=EUR
 47767778558248,JP,13800.00 JPY,8300.00 JPY,in stock,https://almighty.tools/products/the-almighty-ratchet-wrench-set?variant=47767778558248&country=JP&currency=JPY
 47767778558248,MX,1499.00 MXN,900.00 MXN,in stock,https://almighty.tools/es/products/the-almighty-ratchet-wrench-set?variant=47767778558248&country=MX&currency=MXN
@@ -294,10 +294,10 @@ id,override,price,sale_price,availability,link
 50789631000872,ES,112.95 EUR,67.95 EUR,in stock,https://almighty.tools/es/products/the-almighty-precision-electric-screwdriver-52-in-1?variant=50789631000872&country=ES&currency=EUR
 50789631000872,FI,112.95 EUR,67.95 EUR,in stock,https://almighty.tools/products/the-almighty-precision-electric-screwdriver-52-in-1?variant=50789631000872&country=FI&currency=EUR
 50789631000872,FR,112.95 EUR,67.95 EUR,in stock,https://almighty.tools/products/the-almighty-precision-electric-screwdriver-52-in-1?variant=50789631000872&country=FR&currency=EUR
-50789631000872,GB,93.38 GBP,56.03 GBP,in stock,https://almighty.tools/products/the-almighty-precision-electric-screwdriver-52-in-1?variant=50789631000872&country=GB&currency=GBP
+50789631000872,GB,93.37 GBP,56.02 GBP,in stock,https://almighty.tools/products/the-almighty-precision-electric-screwdriver-52-in-1?variant=50789631000872&country=GB&currency=GBP
 50789631000872,GR,112.95 EUR,67.95 EUR,in stock,https://almighty.tools/products/the-almighty-precision-electric-screwdriver-52-in-1?variant=50789631000872&country=GR&currency=EUR
 50789631000872,IE,112.95 EUR,67.95 EUR,in stock,https://almighty.tools/products/the-almighty-precision-electric-screwdriver-52-in-1?variant=50789631000872&country=IE&currency=EUR
-50789631000872,IL,400.00 ILS,240.00 ILS,in stock,https://almighty.tools/products/the-almighty-precision-electric-screwdriver-52-in-1?variant=50789631000872&country=IL&currency=ILS
+50789631000872,IL,398.00 ILS,239.00 ILS,in stock,https://almighty.tools/products/the-almighty-precision-electric-screwdriver-52-in-1?variant=50789631000872&country=IL&currency=ILS
 50789631000872,IT,112.95 EUR,67.95 EUR,in stock,https://almighty.tools/products/the-almighty-precision-electric-screwdriver-52-in-1?variant=50789631000872&country=IT&currency=EUR
 50789631000872,JP,19300.00 JPY,11600.00 JPY,in stock,https://almighty.tools/products/the-almighty-precision-electric-screwdriver-52-in-1?variant=50789631000872&country=JP&currency=JPY
 50789631000872,MX,2099.00 MXN,1260.00 MXN,in stock,https://almighty.tools/es/products/the-almighty-precision-electric-screwdriver-52-in-1?variant=50789631000872&country=MX&currency=MXN
@@ -437,7 +437,7 @@ id,override,price,sale_price,availability,link
 50796295553320,GB,100.09 GBP,60.05 GBP,in stock,https://almighty.tools/products/the-almighty-ruler?variant=50796295553320&country=GB&currency=GBP
 50796295553320,GR,120.95 EUR,72.95 EUR,in stock,https://almighty.tools/products/the-almighty-ruler?variant=50796295553320&country=GR&currency=EUR
 50796295553320,IE,120.95 EUR,72.95 EUR,in stock,https://almighty.tools/products/the-almighty-ruler?variant=50796295553320&country=IE&currency=EUR
-50796295553320,IL,426.00 ILS,256.00 ILS,in stock,https://almighty.tools/products/the-almighty-ruler?variant=50796295553320&country=IL&currency=ILS
+50796295553320,IL,427.00 ILS,256.00 ILS,in stock,https://almighty.tools/products/the-almighty-ruler?variant=50796295553320&country=IL&currency=ILS
 50796295553320,IT,120.95 EUR,72.95 EUR,in stock,https://almighty.tools/products/the-almighty-ruler?variant=50796295553320&country=IT&currency=EUR
 50796295553320,JP,20700.00 JPY,12500.00 JPY,in stock,https://almighty.tools/products/the-almighty-ruler?variant=50796295553320&country=JP&currency=JPY
 50796295553320,MX,2250.00 MXN,1350.00 MXN,in stock,https://almighty.tools/es/products/the-almighty-ruler?variant=50796295553320&country=MX&currency=MXN
@@ -2646,10 +2646,10 @@ id,override,price,sale_price,availability,link
 50788881989928,ES,72.95 EUR,43.95 EUR,in stock,https://almighty.tools/es/products/the-almighty-protect-mask?variant=50788881989928&country=ES&currency=EUR
 50788881989928,FI,72.95 EUR,43.95 EUR,in stock,https://almighty.tools/products/the-almighty-protect-mask?variant=50788881989928&country=FI&currency=EUR
 50788881989928,FR,72.95 EUR,43.95 EUR,in stock,https://almighty.tools/products/the-almighty-protect-mask?variant=50788881989928&country=FR&currency=EUR
-50788881989928,GB,59.94 GBP,35.96 GBP,in stock,https://almighty.tools/products/the-almighty-protect-mask?variant=50788881989928&country=GB&currency=GBP
+50788881989928,GB,59.93 GBP,35.96 GBP,in stock,https://almighty.tools/products/the-almighty-protect-mask?variant=50788881989928&country=GB&currency=GBP
 50788881989928,GR,72.95 EUR,43.95 EUR,in stock,https://almighty.tools/products/the-almighty-protect-mask?variant=50788881989928&country=GR&currency=EUR
 50788881989928,IE,72.95 EUR,43.95 EUR,in stock,https://almighty.tools/products/the-almighty-protect-mask?variant=50788881989928&country=IE&currency=EUR
-50788881989928,IL,257.00 ILS,154.00 ILS,in stock,https://almighty.tools/products/the-almighty-protect-mask?variant=50788881989928&country=IL&currency=ILS
+50788881989928,IL,256.00 ILS,154.00 ILS,in stock,https://almighty.tools/products/the-almighty-protect-mask?variant=50788881989928&country=IL&currency=ILS
 50788881989928,IT,72.95 EUR,43.95 EUR,in stock,https://almighty.tools/products/the-almighty-protect-mask?variant=50788881989928&country=IT&currency=EUR
 50788881989928,JP,12400.00 JPY,7500.00 JPY,in stock,https://almighty.tools/products/the-almighty-protect-mask?variant=50788881989928&country=JP&currency=JPY
 50788881989928,MX,1347.00 MXN,809.00 MXN,in stock,https://almighty.tools/es/products/the-almighty-protect-mask?variant=50788881989928&country=MX&currency=MXN
@@ -2674,10 +2674,10 @@ id,override,price,sale_price,availability,link
 68913710629160,ES,43.95 EUR,38.95 EUR,in stock,https://almighty.tools/es/products/the-almighty-protect-mask?variant=68913710629160&country=ES&currency=EUR
 68913710629160,FI,43.95 EUR,38.95 EUR,in stock,https://almighty.tools/products/the-almighty-protect-mask?variant=68913710629160&country=FI&currency=EUR
 68913710629160,FR,43.95 EUR,38.95 EUR,in stock,https://almighty.tools/products/the-almighty-protect-mask?variant=68913710629160&country=FR&currency=EUR
-68913710629160,GB,35.96 GBP,32.37 GBP,in stock,https://almighty.tools/products/the-almighty-protect-mask?variant=68913710629160&country=GB&currency=GBP
+68913710629160,GB,35.96 GBP,32.36 GBP,in stock,https://almighty.tools/products/the-almighty-protect-mask?variant=68913710629160&country=GB&currency=GBP
 68913710629160,GR,43.95 EUR,38.95 EUR,in stock,https://almighty.tools/products/the-almighty-protect-mask?variant=68913710629160&country=GR&currency=EUR
 68913710629160,IE,43.95 EUR,38.95 EUR,in stock,https://almighty.tools/products/the-almighty-protect-mask?variant=68913710629160&country=IE&currency=EUR
-68913710629160,IL,154.00 ILS,139.00 ILS,in stock,https://almighty.tools/products/the-almighty-protect-mask?variant=68913710629160&country=IL&currency=ILS
+68913710629160,IL,154.00 ILS,138.00 ILS,in stock,https://almighty.tools/products/the-almighty-protect-mask?variant=68913710629160&country=IL&currency=ILS
 68913710629160,IT,43.95 EUR,38.95 EUR,in stock,https://almighty.tools/products/the-almighty-protect-mask?variant=68913710629160&country=IT&currency=EUR
 68913710629160,JP,7500.00 JPY,6700.00 JPY,in stock,https://almighty.tools/products/the-almighty-protect-mask?variant=68913710629160&country=JP&currency=JPY
 68913710629160,MX,809.00 MXN,728.00 MXN,in stock,https://almighty.tools/es/products/the-almighty-protect-mask?variant=68913710629160&country=MX&currency=MXN
@@ -3433,7 +3433,7 @@ id,override,price,sale_price,availability,link
 69000030880040,GB,248.12 GBP,148.87 GBP,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030880040&country=GB&currency=GBP
 69000030880040,GR,298.95 EUR,178.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030880040&country=GR&currency=EUR
 69000030880040,IE,298.95 EUR,178.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030880040&country=IE&currency=EUR
-69000030880040,IL,1056.00 ILS,634.00 ILS,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030880040&country=IL&currency=ILS
+69000030880040,IL,1057.00 ILS,634.00 ILS,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030880040&country=IL&currency=ILS
 69000030880040,IT,298.95 EUR,178.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030880040&country=IT&currency=EUR
 69000030880040,JP,51300.00 JPY,30800.00 JPY,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030880040&country=JP&currency=JPY
 69000030880040,MX,5577.00 MXN,3347.00 MXN,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030880040&country=MX&currency=MXN
@@ -3545,7 +3545,7 @@ id,override,price,sale_price,availability,link
 69000031011112,GB,248.12 GBP,148.87 GBP,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000031011112&country=GB&currency=GBP
 69000031011112,GR,298.95 EUR,178.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000031011112&country=GR&currency=EUR
 69000031011112,IE,298.95 EUR,178.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000031011112&country=IE&currency=EUR
-69000031011112,IL,1056.00 ILS,634.00 ILS,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000031011112&country=IL&currency=ILS
+69000031011112,IL,1057.00 ILS,634.00 ILS,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000031011112&country=IL&currency=ILS
 69000031011112,IT,298.95 EUR,178.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000031011112&country=IT&currency=EUR
 69000031011112,JP,51300.00 JPY,30800.00 JPY,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000031011112&country=JP&currency=JPY
 69000031011112,MX,5577.00 MXN,3347.00 MXN,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000031011112&country=MX&currency=MXN
