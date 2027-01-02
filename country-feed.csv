@@ -182,10 +182,10 @@ id,override,price,sale_price,availability,link
 48877026640168,ES,88.95 EUR,52.95 EUR,in stock,https://almighty.tools/es/products/the-almighty-tm-cordless-screwdriver?variant=48877026640168&country=ES&currency=EUR
 48877026640168,FI,88.95 EUR,52.95 EUR,in stock,https://almighty.tools/products/the-almighty-tm-cordless-screwdriver?variant=48877026640168&country=FI&currency=EUR
 48877026640168,FR,88.95 EUR,52.95 EUR,in stock,https://almighty.tools/products/the-almighty-tm-cordless-screwdriver?variant=48877026640168&country=FR&currency=EUR
-48877026640168,GB,73.34 GBP,44.01 GBP,in stock,https://almighty.tools/products/the-almighty-tm-cordless-screwdriver?variant=48877026640168&country=GB&currency=GBP
+48877026640168,GB,73.31 GBP,43.99 GBP,in stock,https://almighty.tools/products/the-almighty-tm-cordless-screwdriver?variant=48877026640168&country=GB&currency=GBP
 48877026640168,GR,88.95 EUR,52.95 EUR,in stock,https://almighty.tools/products/the-almighty-tm-cordless-screwdriver?variant=48877026640168&country=GR&currency=EUR
 48877026640168,IE,88.95 EUR,52.95 EUR,in stock,https://almighty.tools/products/the-almighty-tm-cordless-screwdriver?variant=48877026640168&country=IE&currency=EUR
-48877026640168,IL,315.00 ILS,189.00 ILS,in stock,https://almighty.tools/products/the-almighty-tm-cordless-screwdriver?variant=48877026640168&country=IL&currency=ILS
+48877026640168,IL,313.00 ILS,188.00 ILS,in stock,https://almighty.tools/products/the-almighty-tm-cordless-screwdriver?variant=48877026640168&country=IL&currency=ILS
 48877026640168,IT,88.95 EUR,52.95 EUR,in stock,https://almighty.tools/products/the-almighty-tm-cordless-screwdriver?variant=48877026640168&country=IT&currency=EUR
 48877026640168,JP,15200.00 JPY,9100.00 JPY,in stock,https://almighty.tools/products/the-almighty-tm-cordless-screwdriver?variant=48877026640168&country=JP&currency=JPY
 48877026640168,MX,1649.00 MXN,990.00 MXN,in stock,https://almighty.tools/es/products/the-almighty-tm-cordless-screwdriver?variant=48877026640168&country=MX&currency=MXN
@@ -3094,7 +3094,7 @@ id,override,price,sale_price,availability,link
 51523663364392,ES,150.95 EUR,114.95 EUR,out of stock,https://almighty.tools/es/products/the-almighty-steam-cleaner?variant=51523663364392&country=ES&currency=EUR
 51523663364392,FI,150.95 EUR,114.95 EUR,out of stock,https://almighty.tools/products/the-almighty-steam-cleaner?variant=51523663364392&country=FI&currency=EUR
 51523663364392,FR,150.95 EUR,114.95 EUR,out of stock,https://almighty.tools/products/the-almighty-steam-cleaner?variant=51523663364392&country=FR&currency=EUR
-51523663364392,GB,125.28 GBP,95.18 GBP,out of stock,https://almighty.tools/products/the-almighty-steam-cleaner?variant=51523663364392&country=GB&currency=GBP
+51523663364392,GB,125.33 GBP,95.22 GBP,out of stock,https://almighty.tools/products/the-almighty-steam-cleaner?variant=51523663364392&country=GB&currency=GBP
 51523663364392,GR,150.95 EUR,114.95 EUR,out of stock,https://almighty.tools/products/the-almighty-steam-cleaner?variant=51523663364392&country=GR&currency=EUR
 51523663364392,IE,150.95 EUR,114.95 EUR,out of stock,https://almighty.tools/products/the-almighty-steam-cleaner?variant=51523663364392&country=IE&currency=EUR
 51523663364392,IL,534.00 ILS,406.00 ILS,out of stock,https://almighty.tools/products/the-almighty-steam-cleaner?variant=51523663364392&country=IL&currency=ILS
@@ -3374,7 +3374,7 @@ id,override,price,sale_price,availability,link
 69000030814504,ES,254.95 EUR,152.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030814504&country=ES&currency=EUR
 69000030814504,FI,254.95 EUR,152.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030814504&country=FI&currency=EUR
 69000030814504,FR,254.95 EUR,152.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030814504&country=FR&currency=EUR
-69000030814504,GB,212.01 GBP,127.20 GBP,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030814504&country=GB&currency=GBP
+69000030814504,GB,212.09 GBP,127.26 GBP,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030814504&country=GB&currency=GBP
 69000030814504,GR,254.95 EUR,152.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030814504&country=GR&currency=EUR
 69000030814504,IE,254.95 EUR,152.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030814504&country=IE&currency=EUR
 69000030814504,IL,903.00 ILS,542.00 ILS,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030814504&country=IL&currency=ILS
@@ -3402,7 +3402,7 @@ id,override,price,sale_price,availability,link
 69000030847272,ES,282.95 EUR,169.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030847272&country=ES&currency=EUR
 69000030847272,FI,282.95 EUR,169.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030847272&country=FI&currency=EUR
 69000030847272,FR,282.95 EUR,169.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030847272&country=FR&currency=EUR
-69000030847272,GB,234.69 GBP,140.81 GBP,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030847272&country=GB&currency=GBP
+69000030847272,GB,234.79 GBP,140.87 GBP,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030847272&country=GB&currency=GBP
 69000030847272,GR,282.95 EUR,169.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030847272&country=GR&currency=EUR
 69000030847272,IE,282.95 EUR,169.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030847272&country=IE&currency=EUR
 69000030847272,IL,1000.00 ILS,600.00 ILS,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030847272&country=IL&currency=ILS
@@ -3430,7 +3430,7 @@ id,override,price,sale_price,availability,link
 69000030880040,ES,298.95 EUR,178.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030880040&country=ES&currency=EUR
 69000030880040,FI,298.95 EUR,178.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030880040&country=FI&currency=EUR
 69000030880040,FR,298.95 EUR,178.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030880040&country=FR&currency=EUR
-69000030880040,GB,248.03 GBP,148.82 GBP,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030880040&country=GB&currency=GBP
+69000030880040,GB,248.13 GBP,148.88 GBP,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030880040&country=GB&currency=GBP
 69000030880040,GR,298.95 EUR,178.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030880040&country=GR&currency=EUR
 69000030880040,IE,298.95 EUR,178.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030880040&country=IE&currency=EUR
 69000030880040,IL,1056.00 ILS,634.00 ILS,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030880040&country=IL&currency=ILS
@@ -3486,7 +3486,7 @@ id,override,price,sale_price,availability,link
 69000030945576,ES,254.95 EUR,152.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030945576&country=ES&currency=EUR
 69000030945576,FI,254.95 EUR,152.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030945576&country=FI&currency=EUR
 69000030945576,FR,254.95 EUR,152.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030945576&country=FR&currency=EUR
-69000030945576,GB,212.01 GBP,127.20 GBP,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030945576&country=GB&currency=GBP
+69000030945576,GB,212.09 GBP,127.26 GBP,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030945576&country=GB&currency=GBP
 69000030945576,GR,254.95 EUR,152.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030945576&country=GR&currency=EUR
 69000030945576,IE,254.95 EUR,152.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030945576&country=IE&currency=EUR
 69000030945576,IL,903.00 ILS,542.00 ILS,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030945576&country=IL&currency=ILS
@@ -3514,7 +3514,7 @@ id,override,price,sale_price,availability,link
 69000030978344,ES,282.95 EUR,169.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030978344&country=ES&currency=EUR
 69000030978344,FI,282.95 EUR,169.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030978344&country=FI&currency=EUR
 69000030978344,FR,282.95 EUR,169.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030978344&country=FR&currency=EUR
-69000030978344,GB,234.69 GBP,140.81 GBP,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030978344&country=GB&currency=GBP
+69000030978344,GB,234.79 GBP,140.87 GBP,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030978344&country=GB&currency=GBP
 69000030978344,GR,282.95 EUR,169.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030978344&country=GR&currency=EUR
 69000030978344,IE,282.95 EUR,169.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030978344&country=IE&currency=EUR
 69000030978344,IL,1000.00 ILS,600.00 ILS,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000030978344&country=IL&currency=ILS
@@ -3542,7 +3542,7 @@ id,override,price,sale_price,availability,link
 69000031011112,ES,298.95 EUR,178.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000031011112&country=ES&currency=EUR
 69000031011112,FI,298.95 EUR,178.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000031011112&country=FI&currency=EUR
 69000031011112,FR,298.95 EUR,178.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000031011112&country=FR&currency=EUR
-69000031011112,GB,248.03 GBP,148.82 GBP,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000031011112&country=GB&currency=GBP
+69000031011112,GB,248.13 GBP,148.88 GBP,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000031011112&country=GB&currency=GBP
 69000031011112,GR,298.95 EUR,178.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000031011112&country=GR&currency=EUR
 69000031011112,IE,298.95 EUR,178.95 EUR,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000031011112&country=IE&currency=EUR
 69000031011112,IL,1056.00 ILS,634.00 ILS,out of stock,https://almighty.tools/products/the-almighty-pro-cleaner?variant=69000031011112&country=IL&currency=ILS
